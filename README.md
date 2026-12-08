@@ -369,9 +369,9 @@ The notebook includes the complete experimental workflow, from data preprocessin
 ---
 
 
-## 8. Scientific Limitations & Future Work
+## 10. Scientific Limitations & Future Work
 
-### 8.1 Scientific Limitations
+### 10.1 Scientific Limitations
 
 - Experimental evaluation is currently restricted to FD001.
 - The number of independent validation and calibration
@@ -385,7 +385,7 @@ The notebook includes the complete experimental workflow, from data preprocessin
   assumptions.
 - Real-world industrial deployment has not been validated.
 
-### 8.2 Future Work
+### 10.2 Future Work
 
 - Extension to FD002, FD003, and FD004.
 
