@@ -100,16 +100,42 @@ artificial upper-bound clipping.
 
 ---
 
-## 4. Predictive Models & Model Selection
+## 4. Implementation Workflow
 
-### 4.1 Machine Learning Models
+The following table summarizes the methodological workflow of Agent 1 and maps each implementation stage to the corresponding part of the notebook.
+
+| Notebook Section | Methodological Description |
+|---|---|
+| Part 0 | Global configuration, experimental settings and reproducibility. |
+| Part 1 | Loading and validation of the NASA C-MAPSS development dataset. |
+| Part 2 | Engine-level splitting into training, validation and calibration subsets to prevent data leakage. |
+| Part 3 | RUL target construction and exploratory data analysis. |
+| Part 4 | Feature selection, standardization and sliding-window sequence generation. |
+| Part 5 | Training and evaluation of baseline machine learning regression models. |
+| Part 6 | Development and evaluation of LSTM and 1D-CNN architectures. |
+| Part 7 | Hyperparameter optimization using development data. |
+| Part 8 | Final model selection based on validation endpoint RMSE. |
+| Part 9 | Engine-level conformal prediction for RUL uncertainty quantification. |
+| Part 10 | Cost-sensitive maintenance policy optimization and configuration freezing. |
+| Part 11 | Official test evaluation, maintenance policy comparison and bootstrap confidence intervals. |
+| Part 12 | Generation of publication-oriented scientific visualizations. |
+| Part 13 | Construction of the standalone Agent 1 deployment package. |
+| Part 14 | Automated regression testing and deployment verification. |
+| Part 15 | Export of experimental results and deployment artifacts. |
+| Part 16 | Documentation of scientific limitations and methodological assumptions. |
+
+---
+
+## 5. Predictive Models & Model Selection
+
+### 5.1 Machine Learning Models
 
 - Dummy Regressor
 - Ridge Regression
 - Random Forest Regressor
 - XGBoost Regressor
 
-### 4.2 Deep Learning Models
+### 5.2 Deep Learning Models
 
 | Architecture | Initial Trainable Parameters |
 |---|---:|
@@ -123,7 +149,7 @@ The initial training configuration includes the Adam
 optimizer, Mean Squared Error loss, dropout regularization,
 and early stopping.
 
-### 4.3 Model Selection
+### 5.3 Model Selection
 
 Hyperparameter optimization and model selection are
 restricted to development data.
@@ -143,9 +169,9 @@ physical consistency.
 
 ---
 
-## 5. Uncertainty Quantification & Cost Optimization
+## 6. Uncertainty Quantification & Cost Optimization
 
-### 5.1 Conformal Prediction
+### 6.1 Conformal Prediction
 
 The framework incorporates conformal prediction intervals
 to quantify uncertainty in RUL predictions.
@@ -162,7 +188,7 @@ Uncertainty evaluation includes:
 Formal coverage guarantees depend on the exchangeability
 assumptions of the conformal prediction procedure.
 
-### 5.2 Cost-Sensitive Maintenance Decision
+### 6.2 Cost-Sensitive Maintenance Decision
 
 The maintenance decision framework incorporates the
 lower bound of the predicted RUL interval to support
@@ -176,32 +202,146 @@ rather than validated industrial maintenance costs.
 
 ---
 
-## 6. Experimental Results
+## 7. Experimental Results
 
-Final experimental evaluation is currently in progress.
+### 7.1 Final Model Selection
 
-The final results will include:
+The initial Long Short-Term Memory (LSTM) architecture was selected as the final predictive model based on validation endpoint RMSE.
 
-- Comparative regression performance.
-- Hyperparameter optimization results.
-- Selected predictive model.
-- Official test dataset performance.
-- Conformal prediction coverage and interval width.
-- Cost-sensitive maintenance performance.
-- Statistical uncertainty estimates.
+The selected model was frozen before evaluation on the official FD001 test dataset.
 
-Scientific visualizations are designed to be exported
-in PDF, SVG, and high-resolution PNG formats.
+### 7.2 Official Test Performance
+
+The final model was evaluated on 100 independent test engines using the last eligible sliding window of each engine.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Selected Model | LSTM |
+| Mean Absolute Error (MAE) | 18.5241 cycles |
+| Root Mean Squared Error (RMSE) | 26.2132 cycles |
+| Coefficient of Determination (R²) | 0.6021 |
+| NASA Score | 11798.4767 |
+| Evaluated Engines | 100 |
+| Excluded Engines | 0 |
+
+### 7.3 Conformal Uncertainty Quantification
+
+| Uncertainty Metric | Result |
+|---|---:|
+| Nominal Coverage | 90% |
+| Empirical Test Coverage (PICP) | 100% |
+| Mean Prediction Interval Width (MPIW) | 197.6224 cycles |
+| Conformal Quantile | 120.0651 cycles |
+| Calibration Engines | 20 |
+
+The conformal prediction framework achieved empirical coverage of 100% on the official FD001 test dataset.
+
+However, the relatively wide prediction intervals indicate a conservative uncertainty estimation approach.
+
+### 7.4 Cost-Sensitive Maintenance Performance
+
+Three maintenance policies were evaluated on the official test dataset.
+
+| Maintenance Policy | Mean Cost | Simulated Failure Rate |
+|---|---:|---:|
+| Lower-bound Policy | 2.2602 | 0% |
+| Point Prediction Policy | 7.1958 | 68% |
+| Earliest Feasible Maintenance | 2.4104 | 0% |
+
+The selected lower-bound maintenance policy achieved the lowest mean cost among the evaluated policies while maintaining a simulated failure rate of 0%.
+
+These results are conditional on the FD001 dataset and the illustrative maintenance cost assumptions.
+
+### 7.5 Statistical Evaluation
+
+Engine-level bootstrap resampling with 2,000 iterations was performed to estimate 95% confidence intervals for the final evaluation metrics.
+
+Scientific visualizations are exported in PDF, SVG and high-resolution PNG formats.
 
 ---
 
-## 7. Repository Structure & Usage
+## 8. Exported Packages & Artifacts
 
-### 7.1 Repository Structure
+The framework generates two ZIP archives designed for standalone deployment, scientific evaluation and experimental reproducibility.
+
+### 8.1 Agent 1 Deployment Package
+
+**File:** `agent1_cmapss_package.zip`
+
+This package contains the components required to execute Agent 1 independently, without retraining the predictive model or running the original notebook.
+
+#### Package Contents
+
+| File | Description |
+|---|---|
+| `model.keras` | Trained and frozen LSTM predictive model. |
+| `scaler.joblib` | Fitted feature standardization scaler. |
+| `policy.json` | Frozen model configuration, conformal prediction parameters, maintenance policy and artifact integrity hashes. |
+| `predict.py` | Standalone prediction and maintenance recommendation script. |
+| `test_agent.py` | Automated regression testing script. |
+| `reference_cases.json` | Reference input data and expected prediction outputs. |
+| `requirements.txt` | Required Python dependencies. |
+| `README.md` | Installation, input requirements and execution instructions. |
+
+#### Package Functionality
+
+The deployment package provides:
+
+- Remaining Useful Life (RUL) prediction.
+- Conformal prediction intervals.
+- Cost-sensitive maintenance recommendations.
+- Input data validation.
+- Model and scaler integrity verification.
+- Automated regression testing.
+
+The package accepts operational data from a single engine with at least 30 consecutive operating cycles.
+
+Detailed installation and execution instructions are provided in the internal README file.
+
+### 8.2 Scientific Results Package
+
+**File:** `cmapss_results.zip`
+
+This package contains the exported experimental results, statistical evaluations and scientific visualizations generated during the development and evaluation of Agent 1.
+
+#### Package Contents
+
+| File or Directory | Description |
+|---|---|
+| `initial_models.csv` | Initial predictive model comparison results. |
+| `hyperparameter_search.csv` | Hyperparameter optimization and candidate model evaluation results. |
+| `cost_search.csv` | Maintenance policy safety-margin optimization results. |
+| `official_test_predictions.csv` | Engine-level RUL predictions, uncertainty intervals and maintenance decisions. |
+| `policy_comparison.csv` | Comparative maintenance cost and simulated failure rate results. |
+| `bootstrap_ci.csv` | Engine-level bootstrap confidence intervals. |
+| `final_metrics.json` | Final predictive, uncertainty and maintenance evaluation metrics. |
+| `policy.json` | Frozen experimental and maintenance policy configuration. |
+| `figures/` | Scientific visualizations in PDF, SVG and high-resolution PNG formats. |
+
+#### Package Purpose
+
+The scientific results package supports:
+
+- Experimental result analysis.
+- Model performance comparison.
+- Statistical evaluation.
+- Maintenance policy assessment.
+- Scientific reporting and publication.
+- Experimental reproducibility.
+
+Unlike the deployment package, this archive is intended for scientific analysis rather than standalone prediction.
+
+Both ZIP archives are generated during Part 15 of the notebook.
+
+---
+
+## 9. Repository Structure & Usage
+
+### 9.1 Repository Structure
 
     Agent_1_C-MAPSS/
     |
-    |-- Agent_1_C_MAPSS.ipynb
+    |-- Agent_1_C_MAPSS_draft.ipynb
     |-- README.md
     |
     |-- Data/
@@ -210,11 +350,11 @@ in PDF, SVG, and high-resolution PNG formats.
         |-- Data_003/
         |-- Data_004/
 
+### 9.2 Execution
 
-### 7.2 Execution
+1. Open `Agent_1_C_MAPSS_draft.ipynb` in Google Colab.
 
-1. Open `Agent_1_C_MAPSS.ipynb` in Google Colab.
-2. Upload the following FD001 dataset files to `/content`:
+2. Upload the following FD001 dataset files from the `Data/Data_001/` directory to `/content`:
 
    - `train_FD001.txt`
    - `test_FD001.txt`
@@ -222,11 +362,12 @@ in PDF, SVG, and high-resolution PNG formats.
 
 3. Execute the notebook sequentially.
 
-The notebook includes procedures for scientific figure
-generation, standalone deployment, package export,
-and automated regression testing.
+4. Export the generated deployment and scientific results packages.
+
+The notebook includes the complete experimental workflow, from data preprocessing and predictive model development to uncertainty quantification, maintenance optimization, scientific visualization, standalone deployment and automated regression testing.
 
 ---
+
 
 ## 8. Scientific Limitations & Future Work
 
