@@ -71,25 +71,29 @@ Data splitting is performed at the engine level to prevent
 information leakage between observations originating from
 the same engine.
 
-The 100 available FD001 development engines are initially
-partitioned into training, validation, and calibration
-subsets.
+The 100 available FD001 development engines are divided
+into two independent subsets:
 
 | Subset | Engines | Purpose |
 |---|---:|---|
-| Initial Training | 60 | Exploratory training and preprocessing checks |
-| Initial Validation | 20 | Preliminary validation |
+| Development | 80 | Model training, cross-validation, hyperparameter optimization and model selection |
 | Calibration | 20 | Independent conformal calibration |
 | Official Test | 100 | Final evaluation |
 
-For model selection, the initial training and validation
-subsets are combined into an 80-engine development pool.
+Five-fold GroupKFold cross-validation is performed on the
+80 development engines, using engine IDs as groups.
 
-Five-fold GroupKFold cross-validation is performed on this
-development pool, using engine IDs as groups.
+For each fold, 64 engines are used for training and
+16 engines for validation.
 
-The 20 calibration engines remain completely excluded from
-model training and hyperparameter optimization.
+The 20 calibration engines remain excluded from model
+training, cross-validation and hyperparameter optimization.
+
+After selecting the final model, it is refitted using
+all 80 development engines.
+
+Conformal calibration is then performed using the
+20 independent calibration engines.
 
 The official test dataset is reserved for final evaluation
 after model selection and configuration freezing.
