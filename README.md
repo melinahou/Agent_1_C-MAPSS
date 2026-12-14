@@ -86,6 +86,13 @@ Five-fold GroupKFold cross-validation is performed on the
 For each fold, 64 engines are used for training and
 16 engines for validation.
 
+For Deep Learning models, the 64 training engines
+are further divided into 56 model-fitting engines
+and 8 internal early-stopping engines.
+
+The 16 outer validation engines remain exclusively
+reserved for cross-validation evaluation.
+
 The 20 calibration engines remain excluded from model
 training, cross-validation and hyperparameter optimization.
 
@@ -104,7 +111,11 @@ The preprocessing workflow includes:
 
 - Remaining Useful Life target construction.
 - RUL target capping at 125 operating cycles.
-- Training-only exploratory data analysis.
+- Preliminary exploratory data analysis using the initial
+  training subset.
+- Feature exclusions defined before cross-validation.
+- Fold-specific scaler fitting using only the respective
+  training engines.
 - Removal of constant and low-information features.
 - Feature standardization.
 - Sliding-window sequence generation.
@@ -279,7 +290,7 @@ Predicted RUL values are constrained to the interval
 
 ---
 
-## 6. Uncertainty Quantification & Cost Optimization
+## 6. Uncertainty Quantification & Escalation Mechanism
 
 ### 6.1 Conformal Prediction
 
