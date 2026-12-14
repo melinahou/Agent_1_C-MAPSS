@@ -1,0 +1,10 @@
+{
+  "excluded_units": [],
+  "critical_engines": 30,
+  "critical_metrics": {
+    "PICP": 1.0,
+    "MPIW": 31.60681587845004
+  },
+  "model_sha256": "d7a57a77ef414c20c418c5653f928653472b25bb5fd5875f48bef7fa7cfe0523",
+  "conformal_sha256": "0453770dffbfc1eae7d3942bb6196011718c2846347dc421264f874a65706bae"
+}
