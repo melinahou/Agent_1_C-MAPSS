@@ -603,10 +603,9 @@ the notebook.
 
 ### 9.1 Repository Structure
 
-The repository contains the C-MAPSS notebook,
-the dataset files, and the project documentation.
-
-The final project organization is:
+The repository contains the complete C-MAPSS implementation,
+dataset files, project documentation, experimental results,
+scientific figures, and the standalone Agent 1 deployment package.
 
 ```text
 Agent_1_C-MAPSS/
@@ -620,12 +619,62 @@ Agent_1_C-MAPSS/
 |   |-- Data_002/
 |   |-- Data_003/
 |   |-- Data_004/
-
+|
+|-- cmpass_results/
+|   |-- README.md
+|   |-- cross_validation/
+|   |-- figures/
+|   |-- frozen_artifacts/
+|   |-- official_test/
+|   |-- final_metrics.json
+|
+|-- agent1_cmpass_package/
+    |-- README.md
+    |-- model.joblib
+    |-- scaler.joblib
+    |-- model_metadata.json
+    |-- conformal.json
+    |-- agent1_config.json
+    |-- integrity_hashes.json
+    |-- predict.py
+    |-- test_agent.py
+    |-- reference_cases.json
+    |-- requirements.txt
 ```
 
-The deployment and results archives are generated
-from the completed notebook and added to the repository
-as separate artifacts.
+### Repository Components
+
+**Main Notebook — `Agent_1_C_MAPSS.ipynb`**
+
+Contains the complete development workflow, including
+data preprocessing, cross-validation, model selection,
+conformal calibration, evaluation, and deployment preparation.
+
+**Dataset — `Data/`**
+
+Contains the NASA C-MAPSS FD001–FD004 datasets.
+The current experimental implementation focuses on FD001.
+
+**Experimental Results — `cmpass_results/`**
+
+Contains model comparisons, hyperparameter search results,
+official test evaluation metrics, conformal uncertainty
+analysis, frozen artifacts, and scientific figures.
+
+**Standalone Agent — `agent1_cmpass_package/`**
+
+Contains the trained XGBoost model, preprocessing scaler,
+conformal configuration, prediction script, automated tests,
+and reference cases required to execute Agent 1 independently.
+
+**Professor Response — `RESPONSE_TO_PROFESSOR.md`**
+
+Documents the methodological revisions, implemented
+corrections, and corresponding notebook sections.
+
+Each results and deployment directory includes its own
+README with additional information about its contents.
+
 
 ### 9.2 Execution
 
