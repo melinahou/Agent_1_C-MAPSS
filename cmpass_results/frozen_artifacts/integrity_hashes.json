@@ -1,0 +1,13 @@
+{
+  "model.joblib": "d7a57a77ef414c20c418c5653f928653472b25bb5fd5875f48bef7fa7cfe0523",
+  "scaler.joblib": "c6e124cdb9880ac8d8c160b82d182bc0841ffe3461a097aa15d59d16fada17c6",
+  "model_metadata.json": "2726cc5a496d7d835597315e84c4b9ba919a8177d8174a1bee109165c98ff705",
+  "final_selection_table.csv": "3f380b8fb10bd2b948992ab325d97d983223c4db6d1a2a04aed0aff4df7ad1e5",
+  "conformal.json": "264161ae68ac75b17424920f11365cbb176dd6fb6ded96c9c14513a0e0694980",
+  "difficulty.json": "5715d5e3e0f621f534affb4fee4a29a5b16d8b1b3fdf2e1cdd1bd932ccfdeb7c",
+  "difficulty_summary.csv": "35b9da139b32d45d8b3f41e87704ca7e631b424bf5cd53d1c098b7655fc7c41a",
+  "difficulty_oof_predictions.csv": "27c67efb7f8ef37362f771f8279d14c3aaa31d9338d7e7505da2f8ffe0a2d18d",
+  "calibration_scores.csv": "45581f72ba21b86b92af1773f793b8328d15ee0115b748a579988ef4f2b43304",
+  "calibration_coverage_by_band.csv": "22d3526b90ff7cb5874a8a1381a250e311842aac7191ef062193fbef95901436",
+  "agent1_config.json": "98d15a6a0adea14e6457462ebc10b3248f468df7be76108d2a2dcfad146dd77d"
+}
