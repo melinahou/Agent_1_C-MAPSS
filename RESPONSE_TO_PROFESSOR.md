@@ -617,6 +617,15 @@
 
 Η αλλαγή αυτή αποτελεί παρατηρούμενη βελτίωση της επιλεκτικότητας των προειδοποιήσεων στο FD001 test και όχι γενική εγγύηση μηδενικών missed alarms.
 
+Η combined escalation rule δεν πρόσθεσε νέες προειδοποιήσεις στα 20 επιλεγμένα calibration endpoints, όπου και οι δύο κανόνες πέτυχαν recall 100%.
+
+Στην αξιολόγηση όλων των 3.545 calibration windows, η combined rule αύξησε το recall από 99.3% σε 99.4%, μειώνοντας τα missed critical windows από 7 σε 6.
+
+Παράλληλα, το precision μειώθηκε από 57.63% σε 53.76%, καθώς ο αριθμός των συνολικών alarms αυξήθηκε από 1.723 σε 1.849.
+
+Επομένως, η προσθήκη του high-uncertainty mechanism παρουσιάζει trade-off μεταξύ sensitivity και alarm frequency, το οποίο πρέπει να αξιολογηθεί στο πλαίσιο του Agent 3.
+
+
 ---
 
 ## 9. R7.2 — Smooth Difficulty Function και Εξάλειψη Ασυνεχειών
