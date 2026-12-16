@@ -1,0 +1,13 @@
+{
+  "artifact_version": "v3",
+  "excluded_units": [],
+  "critical_engines": 30,
+  "missed_critical": 0,
+  "critical_metrics": {
+    "PICP": 1.0,
+    "MPIW": 28.84616072442846
+  },
+  "model_sha256": "d7a57a77ef414c20c418c5653f928653472b25bb5fd5875f48bef7fa7cfe0523",
+  "conformal_sha256": "ed2b59b1ad72f1ba75a00bdfb850e6097f425995656f6a564ff4da3a142a1f8b",
+  "integrity_verified_before_test": true
+}

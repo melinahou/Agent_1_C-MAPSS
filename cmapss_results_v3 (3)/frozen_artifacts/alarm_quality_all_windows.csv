@@ -1,0 +1,3 @@
+Rule,n,critical,alarms,precision,recall,missed_critical,escalation_rate
+Lower-bound warning,3545,1000,1723,0.5763203714451538,0.993,7,0.4860366713681241
+Combined escalation,3545,1000,1849,0.5375878853434288,0.994,6,0.5215796897038082

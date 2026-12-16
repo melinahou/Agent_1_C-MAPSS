@@ -1,0 +1,14 @@
+{
+  "agent": "Agent 1",
+  "artifact_version": "v3",
+  "warning_horizon": 50,
+  "spread_limit": 5.3759236335754395,
+  "uncertainty_reason": "high_uncertainty",
+  "uncertainty_quantile": 0.9,
+  "n_fold_models": 5,
+  "nominal_coverage": 0.9,
+  "rul_cap": 125,
+  "model_sha256": "d7a57a77ef414c20c418c5653f928653472b25bb5fd5875f48bef7fa7cfe0523",
+  "conformal_sha256": "ed2b59b1ad72f1ba75a00bdfb850e6097f425995656f6a564ff4da3a142a1f8b",
+  "cost_optimization": false
+}
