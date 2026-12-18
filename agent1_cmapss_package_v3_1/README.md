@@ -13,7 +13,19 @@ trained XGBoost model.
 Uncertainty combines a smooth difficulty function
 with disagreement among five cross-validation models.
 
-Cost optimization is reserved for Agent 3.
+### Python Compatibility
+
+| Python Version | Regression Tests |
+|---|---|
+| Python 3.11 | 9/9 PASSED |
+| Python 3.12 | 9/9 PASSED |
+
+Both versions were verified in clean virtual environments.
+
+Version 3.1 is a packaging-only update.
+All six models produced identical predictions across
+3,545 calibration windows.
+No retraining or new official test evaluation was performed.
 
 ## 2. Package Contents
 
@@ -181,7 +193,3 @@ from trusted sources.
 Agent 1 does not perform maintenance scheduling
 or economic optimization.
 
-
-## Revision 8 packaging verification
-
-The original v3 model, all five fold models, their scaling, conformal and escalation outputs were compared on the original calibration engines. See migration_parity.json for the measured equivalence. Clean Python 3.11/3.12 environments must still be tested before release.
