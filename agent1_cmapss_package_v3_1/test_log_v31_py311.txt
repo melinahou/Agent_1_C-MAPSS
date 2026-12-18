@@ -1,0 +1,14 @@
+test_deliberate_mismatch (test_agent.RegressionTests.test_deliberate_mismatch) ... ok
+test_escalation_consistency (test_agent.RegressionTests.test_escalation_consistency) ... ok
+test_interval_bounds (test_agent.RegressionTests.test_interval_bounds) ... ok
+test_invalid_cycles (test_agent.RegressionTests.test_invalid_cycles) ... ok
+test_missing_columns (test_agent.RegressionTests.test_missing_columns) ... ok
+test_multiple_engines (test_agent.RegressionTests.test_multiple_engines) ... ok
+test_nonfinite_input (test_agent.RegressionTests.test_nonfinite_input) ... ok
+test_reference_cases (test_agent.RegressionTests.test_reference_cases) ... ok
+test_short_history (test_agent.RegressionTests.test_short_history) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.668s
+
+OK
