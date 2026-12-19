@@ -66,10 +66,10 @@
   },
   "best_candidate": "LSTM / tuned 2",
   "best_rmse": 15.169062746083258,
-  "best_rmse_sd": 0.9658287408108697,
-  "one_sd_threshold": 16.134891486894126,
+  "best_rmse_sd": 0.9997277253848608,
+  "one_sd_threshold": 16.168790471468117,
   "selected_rmse": 15.77346520256098,
-  "selected_rmse_sd": 1.5386888886033492,
+  "selected_rmse_sd": 1.7203064755703454,
   "rul_cap": 125,
   "target_column": "RUL",
   "feature_columns": [
@@ -240,5 +240,6 @@
   "source_artifact_version": "v3",
   "packaging_only": true,
   "model_format": "XGBoost native JSON",
-  "scaler_format": "plain JSON mean and scale"
+  "scaler_format": "plain JSON mean and scale",
+  "cv_sd_ddof": 1
 }

@@ -48,7 +48,6 @@ No retraining or new official test evaluation was performed.
 ## 3. Installation
 
 The package was developed in Google Colab.
-Clean Python 3.11/3.12 compatibility tests are pending.
 v3.1 changes packaging only: native XGBoost JSON and plain JSON scalers; the runtime does not use pickle, joblib, dill or scikit-learn.
 
 Install the dependencies:
