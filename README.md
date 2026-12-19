@@ -235,14 +235,11 @@ separately from the held-out cross-validation fold.
 
 ### 5.3 Model Selection
 
-Model selection and hyperparameter optimization are
-restricted to the 80 development engines.
+Cross-validation variability is reported using sample standard deviation (`ddof=1`) across five folds for ML models and 15 fold–seed runs for DL models.
 
-Five-fold engine-level cross-validation is applied.
+The one-standard-deviation selection rule considers candidates whose mean RMSE is within one sample standard deviation of the minimum-RMSE candidate.
 
-Each held-out engine contributes 10 sampled prediction
-endpoints, reducing reliance on highly overlapping
-observations from a single engine.
+Among eligible candidates, a predefined complexity ranking favors simpler models.
 
 Predictive performance is evaluated using:
 
@@ -274,9 +271,9 @@ The selected model is **XGBoost**, configured with:
 | `subsample` | 0.8 |
 | `colsample_bytree` | 0.8 |
 
-The selected XGBoost configuration achieves a mean
-cross-validation RMSE of approximately **15.77 cycles**
-with a standard deviation of **1.54 cycles**.
+The selected XGBoost configuration achieves a mean cross-validation RMSE of **15.77 ± 1.72 cycles**.
+
+Following the R8.3 reporting correction, the one-SD threshold is 16.1688 cycles. The eligible candidates and the final model selection remain unchanged.
 
 After model selection, the model is refitted using
 all 80 development engines.
@@ -390,10 +387,11 @@ The selected predictive model remains XGBoost.
 
 | Metric | Cross-Validation Result |
 |---|---:|
-| Selected Model | XGBoost |
+| Selected Model | XGBoost / tuned 4 |
 | Mean RMSE | 15.7735 cycles |
-| RMSE Standard Deviation | 1.5387 cycles |
+| RMSE Sample Standard Deviation | 1.7203 cycles |
 | Cross-Validation Folds | 5 |
+| One-SD Threshold | 16.1688 cycles |
 
 The final model is refitted on all 80 development engines.
 The v3 revision preserves the original frozen point
