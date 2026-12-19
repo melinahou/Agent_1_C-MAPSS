@@ -235,11 +235,10 @@ separately from the held-out cross-validation fold.
 
 ### 5.3 Model Selection
 
-Cross-validation variability is reported using sample standard deviation (`ddof=1`) across five folds for ML models and 15 fold–seed runs for DL models.
+Model selection and hyperparameter optimization are restricted to the 80 development engines.
 
-The one-standard-deviation selection rule considers candidates whose mean RMSE is within one sample standard deviation of the minimum-RMSE candidate.
-
-Among eligible candidates, a predefined complexity ranking favors simpler models.
+Five-fold engine-level cross-validation is applied.
+Each held-out engine contributes 10 sampled prediction endpoints.
 
 Predictive performance is evaluated using:
 
@@ -248,18 +247,13 @@ Predictive performance is evaluated using:
 - Coefficient of Determination (R²).
 - Asymmetric NASA scoring function.
 
-The primary model selection criterion is mean
-cross-validation RMSE.
+The primary model selection criterion is mean cross-validation RMSE.
 
-Performance variability across folds is also considered.
+Cross-validation variability is reported using sample standard deviation (`ddof=1`) across five folds for ML models and 15 fold–seed runs for DL models.
 
-A one-standard-deviation selection rule is applied:
-candidate models with mean RMSE within one standard
-deviation of the best-performing candidate are considered
-eligible.
+The one-standard-deviation selection rule considers candidates whose mean RMSE is within one sample standard deviation of the minimum-RMSE candidate.
 
-Among eligible candidates, a predefined complexity
-ranking favors simpler models.
+Among eligible candidates, a predefined complexity ranking favors simpler models.
 
 The selected model is **XGBoost**, configured with:
 
@@ -275,15 +269,11 @@ The selected XGBoost configuration achieves a mean cross-validation RMSE of **15
 
 Following the R8.3 reporting correction, the one-SD threshold is 16.1688 cycles. The eligible candidates and the final model selection remain unchanged.
 
-After model selection, the model is refitted using
-all 80 development engines.
+After model selection, the model is refitted using all 80 development engines.
 
-The fitted model and preprocessing scaler are frozen
-before independent conformal calibration and official
-test evaluation.
+The fitted model and preprocessing scaler are frozen before independent conformal calibration and official test evaluation.
 
-Predicted RUL values are constrained to the interval
-[0, 125] cycles.
+Predicted RUL values are constrained to the interval [0, 125] cycles.
 
 ---
 
@@ -498,29 +488,31 @@ and high-resolution PNG formats.
 
 ## 8. Exported Packages & Artifacts
 
-The framework generates two v3 ZIP archives for standalone
-deployment, scientific evaluation and reproducibility.
+The repository separates the portable v3.1 deployment package from the scientific results and frozen v3 artifacts.
+
+Revision 8 updates portability and CV reporting without model retraining, recalibration, or new official test evaluation.
 
 ### 8.1 Agent 1 Deployment Package
 
-**File:** `agent1_cmapss_package_v3.zip`
+**Directory:** `agent1_cmapss_package_v3/`
 
-The package contains the components required to execute
-Agent 1 independently, without retraining the predictive
-model or running the original notebook.
+**Artifact Version:** v3.1
+
+The package contains the components required to execute Agent 1 independently, without retraining the predictive model or running the original notebook.
 
 #### Package Contents
 
 | Component | Description |
 |---|---|
-| `model.joblib` | Frozen XGBoost point prediction model. |
-| `scaler.joblib` | Fitted feature standardization scaler. |
-| Five fold models | XGBoost models used for uncertainty estimation. |
-| Five fold-specific scalers | Preprocessing associated with the fold models. |
+| `model.json` | Frozen XGBoost point prediction model in native JSON format. |
+| `scaler.json` | Fitted preprocessing means and scales. |
+| `fold_models/` | Five XGBoost models with corresponding JSON scalers. |
 | `model_metadata.json` | Model configuration and experimental metadata. |
-| `conformal.json` | Smooth difficulty parameters and frozen conformal calibration. |
+| `difficulty.json` | Smooth difficulty function parameters. |
+| `conformal.json` | Frozen conformal calibration parameters. |
 | `agent1_config.json` | Agent 1 escalation configuration. |
 | `integrity_hashes.json` | SHA-256 artifact integrity hashes. |
+| `migration_parity.json` | Verification of identical predictions after migration. |
 | `predict.py` | Standalone prediction and uncertainty estimation. |
 | `test_agent.py` | Automated regression tests. |
 | `reference_cases.json` | Reference inputs and expected outputs. |
@@ -538,48 +530,39 @@ model or running the original notebook.
 - Artifact integrity verification.
 - Automated regression testing.
 
-The package accepts operational data from a single
-engine with at least 30 consecutive operating cycles.
-
-The structured output includes:
-
-- Agent identifier.
-- Engine identifier and operating cycle.
-- Predicted RUL.
-- Lower and upper conformal bounds.
-- Nominal coverage.
-- Escalation status and reasons.
+The package accepts operational data from a single engine with at least 30 consecutive operating cycles.
 
 #### Deployment Verification
 
 | Verification | Result |
 |---|---|
-| Frozen v3 Artifact Integrity | PASSED |
-| Development Runtime Regression Tests | 9/9 PASSED |
-| Standalone CLI Verification | PASSED |
-| Reference Prediction Comparison | PASSED |
-| Final ZIP Verification | PASSED |
-| Independent Clean Python Environment | PENDING |
+| Migration prediction parity | Maximum absolute difference = 0 |
+| Calibration engines | 20 |
+| Calibration windows | 3,545 |
+| Models verified | 6/6 |
+| Python 3.11 regression tests | 9/9 PASSED |
+| Python 3.12 regression tests | 9/9 PASSED |
+| Regression tests after R8.3 (Python 3.12) | 9/9 PASSED |
 
-Successful verification in the development environment
-does not establish compatibility with every independent
-Python environment.
+The v3.1 package uses native XGBoost JSON models and JSON scalers without requiring pickle, joblib, dill, scikit-learn, or TensorFlow at runtime.
+
+The migration preserves all fitted parameters, calibration parameters, predictions and escalation decisions.
+
+Supporting test logs are available in `python_compatibility_tests/`.
 
 ### 8.2 Scientific Results Package
 
-**File:** `cmapss_results_v3.zip`
+**Directory:** `cmapss_results_v3/`
 
-The scientific results package contains experimental
-outputs, statistical evaluations, frozen artifacts
-and publication-oriented visualizations.
+The scientific results package contains experimental outputs, statistical evaluations, frozen artifacts and publication-oriented visualizations.
 
 #### Package Contents
 
 | Component | Description |
 |---|---|
 | `cross_validation/` | Model comparisons, hyperparameter optimization and development results. |
-| `official_test/` | Engine-level predictions, evaluation metrics and bootstrap results. |
-| `frozen_artifacts/` | Frozen predictive models, scalers, conformal configuration and integrity records. |
+| `official_test/` | Previously evaluated engine-level predictions, metrics and bootstrap results. |
+| `frozen_artifacts/` | Frozen v3 models, scalers, conformal configuration and integrity records. |
 | `figures/` | Scientific visualizations in PDF, SVG and PNG formats. |
 | `final_metrics.json` | Summary of final evaluation metrics. |
 
@@ -595,12 +578,11 @@ The exported experimental results document:
 - Bootstrap confidence intervals.
 - Comparison between v2 and v3.
 
-Unlike the deployment package, the scientific results
-package is intended for experimental analysis and
-scientific reporting.
+Unlike the deployment package, the scientific results package is intended for experimental analysis and scientific reporting.
 
-Both ZIP archives are generated during Part 15 of
-the notebook.
+CV standard deviations follow the sample SD convention (`ddof=1`).
+
+Supporting documentation for the R8.3 reporting correction is available in `cv_sd_standardization/`.
 
 ---
 
@@ -621,7 +603,7 @@ Agent_1_C-MAPSS/
 |   |-- Data_003/
 |   |-- Data_004/
 |
-|-- cmapss_results/
+|-- cmapss_results_v3/
 |   |-- cross_validation/
 |   |-- figures/
 |   |-- frozen_artifacts/
@@ -629,19 +611,33 @@ Agent_1_C-MAPSS/
 |   |-- final_metrics.json
 |   |-- README.md
 |
-|-- agent1_cmapss_package/
+|-- agent1_cmapss_package_v3/
 |   |-- README.md
-|   |-- model.joblib
-|   |-- scaler.joblib
+|   |-- model.json
+|   |-- scaler.json
 |   |-- model_metadata.json
+|   |-- difficulty.json
 |   |-- conformal.json
 |   |-- agent1_config.json
+|   |-- fold_models/
+|   |-- migration_parity.json
 |   |-- integrity_hashes.json
 |   |-- predict.py
 |   |-- test_agent.py
 |   |-- reference_cases.json
 |   |-- requirements.txt
-|   |-- Additional fold-model artifacts
+|
+|-- python_compatibility_tests/
+|   |-- README.md
+|   |-- test_log_py312.txt
+|   |-- test_log_conversion_env.txt
+|   |-- test_log_v31_py311.txt
+|   |-- test_log_v31_py312.txt
+|
+|-- cv_sd_standardization/
+|   |-- README.md
+|   |-- R83_reporting_check.json
+|   |-- update_fd001_r83.py
 |
 |-- agent3_draft/
     |-- cost_policy_v1.py
@@ -651,38 +647,35 @@ Agent_1_C-MAPSS/
 
 **Main Notebook — `Agent_1_C-MAPSS.ipynb`**
 
-Contains the complete Agent 1 development workflow,
-including model selection, input-dependent uncertainty,
-conformal calibration, escalation and deployment.
+Contains the FD001 model development, cross-validation, uncertainty estimation, conformal calibration and evaluation workflow.
 
 **Dataset — `Data/`**
 
 Contains the NASA C-MAPSS FD001–FD004 datasets.
-The current implementation focuses on FD001.
 
-**Experimental Results — `cmapss_results/`**
+**Experimental Results — `cmapss_results_v3/`**
 
-Contains experimental results, statistical evaluations,
-scientific figures and frozen artifacts.
+Contains experimental results, statistical evaluations, scientific figures and frozen v3 artifacts.
 
-**Standalone Agent — `agent1_cmapss_package/`**
+**Standalone Agent — `agent1_cmapss_package_v3/`**
 
-Contains the predictive model, preprocessing scaler,
-fold-model artifacts, conformal configuration,
-prediction script and automated regression tests.
+Contains the portable v3.1 deployment package, including native XGBoost models, JSON scalers, conformal configuration and automated regression tests.
+
+**Python Compatibility — `python_compatibility_tests/`**
+
+Contains the original compatibility failure diagnostics and successful v3.1 regression test logs.
+
+**CV Reporting — `cv_sd_standardization/`**
+
+Contains the R8.3 reporting correction script and verification report.
 
 **Agent 3 Research Draft — `agent3_draft/`**
 
-Preserves the original cost-based maintenance optimization
-code for future Agent 3 development.
-
-This draft is not part of the active Agent 1 pipeline
-and requires adaptation before standalone execution.
+Preserves the original cost-based maintenance optimization code for future Agent 3 development. It is not part of the active Agent 1 pipeline.
 
 **Professor Response — `RESPONSE_TO_PROFESSOR.md`**
 
-Documents the methodological revisions, implemented
-corrections and corresponding notebook sections.
+Documents the methodological revisions, implemented corrections and verification results.
 
 ### 9.2 Notebook Execution
 
@@ -692,27 +685,28 @@ corrections and corresponding notebook sections.
    - `test_FD001.txt`
    - `RUL_FD001.txt`
 3. Install the required Python dependencies.
-4. Execute the notebook sequentially.
-5. Export the v3 deployment and scientific results packages.
+4. Execute the notebook sequentially to reproduce the original development workflow.
+
+The portable v3.1 package and R8.3 reporting corrections were produced separately from the original v3 notebook export.
 
 ### 9.3 Standalone Execution
 
 Navigate to the deployment directory:
 
 ```bash
-cd agent1_cmapss_package
+cd agent1_cmapss_package_v3
 ```
 
 Install the required dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 Execute the automated regression tests:
 
 ```bash
-python test_agent.py
+python -m unittest -v test_agent.py
 ```
 
 Generate a prediction using an engine input CSV:
@@ -721,16 +715,11 @@ Generate a prediction using an engine input CSV:
 python predict.py example_engine.csv
 ```
 
-The input CSV must contain the required operational
-features for a single engine with at least 30
-consecutive operating cycles.
+The input CSV must contain the required operational features for a single engine with at least 30 consecutive operating cycles.
 
-The standalone package does not require retraining
-or execution of the original notebook.
+The standalone package does not require model retraining or execution of the original notebook.
 
-Successful execution has been verified in the development
-environment. Independent clean-environment compatibility
-remains under verification.
+Successful execution has been verified in clean Python 3.11 and Python 3.12 environments.
 
 ---
 
@@ -738,47 +727,33 @@ remains under verification.
 
 ### 10.1 Scientific Limitations
 
-- Experimental evaluation is currently restricted to FD001.
-- The RUL cap of 125 cycles defines a modified prediction
-  objective rather than unrestricted remaining lifetime.
-- The number of independent calibration engines is
-  limited to 20.
-- Overlapping windows introduce statistical dependence
-  between observations from the same engine.
-- Fold-model disagreement provides an uncertainty proxy,
-  rather than a complete measure of epistemic uncertainty.
-- Conformal prediction provides marginal coverage under
-  exchangeability assumptions, not individual-engine
-  or conditional coverage guarantees.
-- Cross-validation and official test endpoint distributions
-  may differ.
-- The official FD001 test set was previously examined
-  during earlier revisions.
-- Escalation thresholds are predefined and have not
-  been optimized using maintenance costs.
-- Zero missed critical engines in the evaluated test
-  sample does not guarantee equivalent future performance.
-- Independent clean Python environment compatibility
-  remains under verification.
+- Completed experimental evaluation is currently restricted to FD001.
+- The RUL cap of 125 cycles defines a modified prediction objective rather than unrestricted remaining lifetime.
+- The number of independent calibration engines is limited to 20.
+- Overlapping windows introduce statistical dependence between observations from the same engine.
+- Feature selection was performed before cross-validation.
+- Fold-model disagreement provides an uncertainty proxy, rather than a complete measure of epistemic uncertainty.
+- Conformal prediction provides marginal coverage under exchangeability assumptions, not individual-engine or conditional coverage guarantees.
+- Cross-validation and official test endpoint distributions may differ.
+- The official FD001 test set was previously examined during earlier revisions.
+- Escalation thresholds have not been optimized using maintenance costs.
+- Zero missed critical engines in the evaluated test sample does not guarantee equivalent future performance.
+- Package compatibility has been verified in Python 3.11 and Python 3.12. Other environments have not been independently verified.
 - Real-world industrial deployment has not been validated.
 
 ### 10.2 Future Work
 
-- Extension of the experimental framework to FD004,
-  followed by evaluation on the remaining C-MAPSS subsets.
-- Evaluation of uncertainty estimation under multiple
-  operating conditions and fault modes.
+- Extension of the experimental framework to FD004.
+- Operating-condition-dependent normalization.
+- Nested feature selection within cross-validation.
+- Evaluation of uncertainty under multiple operating conditions and fault modes.
+- Development of shared C-MAPSS functions for FD001 and FD004.
 - Development of Agent 2 for fault diagnosis.
-- Development of Agent 3 for cost-sensitive maintenance
-  decision-making, using the preserved cost-policy draft.
-- Integration of the agents through structured
-  communication and decision-making mechanisms.
-- End-to-end evaluation of the multi-agent predictive
-  maintenance framework.
+- Development of Agent 3 for cost-sensitive maintenance decision-making.
+- Integration and evaluation of the multi-agent predictive maintenance framework.
 - Validation under real-world industrial conditions.
 
 ---
-
 
 
 
