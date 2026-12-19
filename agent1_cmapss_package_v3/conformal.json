@@ -1,6 +1,6 @@
 {
   "method": "Normalized Split Conformal",
-  "artifact_version": "v3",
+  "artifact_version": "v3.1",
   "alpha": 0.1,
   "nominal_coverage": 0.9,
   "qhat": 1.6252740545698514,
@@ -35,6 +35,6 @@
     "PICP": 1.0,
     "MPIW": 34.08260158206024
   },
-  "model_sha256": "d7a57a77ef414c20c418c5653f928653472b25bb5fd5875f48bef7fa7cfe0523",
+  "model_sha256": "c3520afc1b66175cbbc27db2b2ef5a45cfa51c6c76409492d6aba032bee2b3fc",
   "official_test_evaluated_at_conformal_freeze": false
 }

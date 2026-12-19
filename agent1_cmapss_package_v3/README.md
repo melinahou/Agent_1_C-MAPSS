@@ -1,4 +1,4 @@
-# Agent 1 — NASA C-MAPSS FD001 (Revision 7 / v3)
+# Agent 1 — NASA C-MAPSS FD001 (Revision 8 / v3.1)
 
 ## 1. Overview
 
@@ -13,14 +13,26 @@ trained XGBoost model.
 Uncertainty combines a smooth difficulty function
 with disagreement among five cross-validation models.
 
-Cost optimization is reserved for Agent 3.
+### Python Compatibility
+
+| Python Version | Regression Tests |
+|---|---|
+| Python 3.11 | 9/9 PASSED |
+| Python 3.12 | 9/9 PASSED |
+
+Both versions were verified in clean virtual environments.
+
+Version 3.1 is a packaging-only update.
+All six models produced identical predictions across
+3,545 calibration windows.
+No retraining or new official test evaluation was performed.
 
 ## 2. Package Contents
 
 | File | Description |
 |---|---|
-| `model.joblib` | Final trained XGBoost model. |
-| `scaler.joblib` | Final fitted preprocessing scaler. |
+| `model.json` | Final trained XGBoost model. |
+| `scaler.json` | Final fitted preprocessing scaler. |
 | `model_metadata.json` | Model and preprocessing metadata. |
 | `difficulty.json` | Smooth difficulty function parameters. |
 | `conformal.json` | Conformal calibration parameters and qhat. |
@@ -36,8 +48,7 @@ Cost optimization is reserved for Agent 3.
 ## 3. Installation
 
 The package was developed in Google Colab.
-Independent Python 3.11/3.12 compatibility
-has not yet been verified.
+v3.1 changes packaging only: native XGBoost JSON and plain JSON scalers; the runtime does not use pickle, joblib, dill or scikit-learn.
 
 Install the dependencies:
 
@@ -170,7 +181,7 @@ were designed using development and calibration
 data, not by optimizing against official test
 performance.
 
-The v3 official test evaluation remains pending.
+The v3 official test evaluation was completed previously. No new official test evaluation was performed for this packaging-only migration.
 
 Real-world industrial deployment has not
 been validated.
@@ -180,3 +191,4 @@ from trusted sources.
 
 Agent 1 does not perform maintenance scheduling
 or economic optimization.
+

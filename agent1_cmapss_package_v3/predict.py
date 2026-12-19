@@ -4,12 +4,37 @@ import hashlib
 import json
 from pathlib import Path
 
-import joblib
+import xgboost as xgb
 import numpy as np
 import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent
+
+
+def load_scaler(path, features):
+    payload = json.loads(path.read_text(encoding='utf-8'))
+    if payload['features'] != features:
+        raise ValueError('Scaler feature mismatch')
+    mean = np.asarray(payload['mean'], dtype=np.float64)
+    scale = np.asarray(payload['scale'], dtype=np.float64)
+    if mean.shape != (len(features),) or scale.shape != mean.shape:
+        raise ValueError('Scaler dimensions mismatch')
+    if not np.isfinite(mean).all() or not np.isfinite(scale).all() or (scale <= 0).any():
+        raise ValueError('Invalid scaler parameters')
+    return mean, scale
+
+
+def apply_scaler(raw_window, path, features):
+    mean, scale = load_scaler(path, features)
+    return ((raw_window.to_numpy(dtype=np.float64) - mean) / scale).astype(np.float32)
+
+
+def load_model(path):
+    model = xgb.Booster()
+    model.load_model(str(path))
+    model.set_param({'device': 'cpu'})
+    return model
 
 
 def predict(frame):
@@ -50,10 +75,10 @@ def predict(frame):
     )
 
     if any(
-        item.get('artifact_version') != 'v3'
+        item.get('artifact_version') != 'v3.1'
         for item in (metadata, conformal, config)
     ):
-        raise ValueError('Expected v3 artifacts')
+        raise ValueError('Expected v3.1 artifacts')
 
     features = list(metadata['feature_columns'])
     window = int(metadata['window_size'])
@@ -100,21 +125,9 @@ def predict(frame):
 
     # --- Final XGBoost point prediction --------------------
 
-    scaler = joblib.load(
-        ROOT / metadata['scaler_filename']
-    )
-
-    model = joblib.load(
-        ROOT / metadata['model_filename']
-    )
-
-    X = scaler.transform(raw_window).astype(
-        np.float32
-    )[None, :, :]
-
-    raw_pred = float(
-        model.predict(X.reshape(1, -1))[0]
-    )
+    model = load_model(ROOT / metadata['model_filename'])
+    X = apply_scaler(raw_window, ROOT / metadata['scaler_filename'], features)
+    raw_pred = float(model.inplace_predict(X.reshape(1, -1))[0])
 
     if not np.isfinite(raw_pred):
         raise ValueError('Nonfinite prediction')
@@ -126,24 +139,11 @@ def predict(frame):
     fold_predictions = []
 
     for i in range(1, 6):
-        bundle = joblib.load(
-            ROOT / 'fold_models' / f'fold_{i}.joblib'
-        )
-
-        if list(bundle['feature_columns']) != features:
-            raise ValueError('Fold feature mismatch')
-
-        if int(bundle['window_size']) != window:
-            raise ValueError('Fold window mismatch')
-
-        if int(bundle['rul_cap']) != rul_cap:
-            raise ValueError('Fold RUL cap mismatch')
-
-        X_fold = bundle['scaler'].transform(
-            raw_window
-        ).astype(np.float32).reshape(1, -1)
-
-        p = float(bundle['model'].predict(X_fold)[0])
+        model = load_model(ROOT / 'fold_models' / f'fold_{i}.json')
+        X_fold = apply_scaler(
+            raw_window, ROOT / 'fold_models' / f'fold_{i}_scaler.json', features
+        ).reshape(1, -1)
+        p = float(model.inplace_predict(X_fold)[0])
 
         if not np.isfinite(p):
             raise ValueError('Nonfinite fold prediction')
@@ -225,4 +225,5 @@ if __name__ == '__main__':
     result = predict(pd.read_csv(args.csv))
 
     print(json.dumps(result, indent=2, allow_nan=False))
+
 

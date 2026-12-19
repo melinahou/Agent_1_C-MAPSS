@@ -1,13 +1,13 @@
 {
   "agent": "Agent 1",
   "dataset": "NASA C-MAPSS FD001",
-  "revision": 7,
-  "artifact_version": "v3",
+  "revision": 8,
+  "artifact_version": "v3.1",
   "selected_candidate": "XGBoost / tuned 4",
   "model_type": "XGBoost",
   "deep_learning": false,
-  "model_filename": "model.joblib",
-  "scaler_filename": "scaler.joblib",
+  "model_filename": "model.json",
+  "scaler_filename": "scaler.json",
   "hyperparameter_overrides": {
     "max_depth": 4,
     "n_estimators": 300
@@ -66,10 +66,10 @@
   },
   "best_candidate": "LSTM / tuned 2",
   "best_rmse": 15.169062746083258,
-  "best_rmse_sd": 0.9658287408108697,
-  "one_sd_threshold": 16.134891486894126,
+  "best_rmse_sd": 0.9997277253848608,
+  "one_sd_threshold": 16.168790471468117,
   "selected_rmse": 15.77346520256098,
-  "selected_rmse_sd": 1.5386888886033492,
+  "selected_rmse_sd": 1.7203064755703454,
   "rul_cap": 125,
   "target_column": "RUL",
   "feature_columns": [
@@ -236,5 +236,10 @@
     "tensorflow": "2.21.0",
     "joblib": "1.6.0"
   },
-  "uncertainty_method": "Smooth difficulty + 5-fold model disagreement"
+  "uncertainty_method": "Smooth difficulty + 5-fold model disagreement",
+  "source_artifact_version": "v3",
+  "packaging_only": true,
+  "model_format": "XGBoost native JSON",
+  "scaler_format": "plain JSON mean and scale",
+  "cv_sd_ddof": 1
 }
