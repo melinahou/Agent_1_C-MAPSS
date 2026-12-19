@@ -270,7 +270,7 @@
 | Selected Model | XGBoost |
 | Selected Hyperparameters | `max_depth=4`, `n_estimators=300` |
 | Mean CV RMSE | 15.7735 κύκλοι |
-| CV RMSE Standard Deviation | 1.5387 κύκλοι |
+| CV RMSE Sample Standard Deviation (updated in R8.3) | 1.7203 κύκλοι |
 | Official Test RMSE | 13.0484 κύκλοι |
 
 Η τελική XGBoost διαμόρφωση δεν απαιτεί neural-network early stopping κατά το refit.
@@ -1029,92 +1029,41 @@
 
 ### Αρχικό Πρόβλημα
 
-Μετά τη Revision 6, ορισμένοι φάκελοι και αρχεία εξακολουθούσαν να χρησιμοποιούν τη λανθασμένη γραφή `cmpass` αντί για `cmapss`.
+Μετά τη Revision 6, υπήρχαν ασυνέπειες στις ονομασίες των repository folders και αναφορές σε προηγούμενες εκδόσεις των artifacts.
 
-Επιπλέον, το README περιλάμβανε αναφορές στα προηγούμενα v2 artifacts.
-
-Το deployment package χρησιμοποιούσε συγκεκριμένες pinned dependency versions από το development environment.
-
-Δεν είχε επιβεβαιωθεί πλήρως η δυνατότητα εγκατάστασης και εκτέλεσής του σε νέο, καθαρό Python environment.
+Επιπλέον, δεν είχε επιβεβαιωθεί η συμβατότητα του standalone package σε ανεξάρτητα Python environments.
 
 ### Διορθώσεις που Υλοποιήθηκαν
 
-**1. Διόρθωση των Ονομασιών των Repository Folders**
+**1. Οργάνωση του Repository**
 
-- Ο φάκελος `cmpass_results` μετονομάστηκε σε:
+- Διορθώθηκε η γραφή `cmpass` σε `cmapss`.
+- Δημιουργήθηκαν τα ενημερωμένα v3 deployment και scientific results archives.
+- Η οριστική ονομασία των δημοσιευμένων φακέλων ολοκληρώθηκε στη Revision 8 (R8.2).
 
-  `cmapss_results`
+**2. Ενημέρωση του Deployment Package**
 
-- Ο φάκελος `agent1_cmpass_package` μετονομάστηκε σε:
+- Ενημερώθηκαν το `requirements.txt` και το deployment README.
+- Συμπεριλήφθηκαν τα πέντε fold models και οι αντίστοιχοι scalers.
+- Τεκμηριώθηκαν η smooth uncertainty estimation και η escalation reason `high_uncertainty`.
 
-  `agent1_cmapss_package`
+**3. Έλεγχος του Standalone Package**
 
-- Οι μετονομασίες πραγματοποιήθηκαν στο GitHub repository.
-- Η ορθή γραφή `cmapss` χρησιμοποιείται στις νέες εξαγωγές.
-- **Σημεία στον κώδικα:** Τμήματα 11.1, 15.1 και 15.2 — Deployment Package Preparation και Artifact Export.
-
-**2. Δημιουργία Νέων v3 Artifact Archives**
-
-- Δημιουργήθηκε το deployment archive:
-
-  `agent1_cmapss_package_v3.zip`
-
-- Δημιουργήθηκε το results archive:
-
-  `cmapss_results_v3.zip`
-
-- Τα archives περιλαμβάνουν τα ενημερωμένα μοντέλα, configurations και πειραματικά αποτελέσματα.
-- Πραγματοποιήθηκε έλεγχος δημιουργίας και ακεραιότητας των archives.
-- **Σημεία στον κώδικα:** Τμήματα 15.1, 15.2 και 17 — Artifact Export και Final Standalone Verification.
-
-**3. Ενημέρωση του Deployment README και των Dependencies**
-
-- Δημιουργήθηκε ενημερωμένο `requirements.txt`.
-- Το deployment README τεκμηριώνει τα πέντε fold models.
-- Περιγράφεται η smooth uncertainty estimation.
-- Περιγράφεται η νέα escalation reason `high_uncertainty`.
-- Περιλαμβάνονται οδηγίες standalone prediction.
-- **Σημείο στον κώδικα:** Τμήμα 11.3 — Deployment Dependencies & Documentation.
-
-**4. Εκτέλεση Automated Tests στο Development Environment**
-
-- Πραγματοποιήθηκε regression testing του deployment package.
-- Εκτελέστηκαν εννέα automated tests.
-- Και τα εννέα tests ολοκληρώθηκαν επιτυχώς.
-- Πραγματοποιήθηκε ανεξάρτητη εκτέλεση του standalone CLI.
+- Εκτελέστηκαν επιτυχώς τα εννέα regression tests στο development environment.
 - Επιβεβαιώθηκε η συμφωνία με τις reference predictions.
-- **Σημεία στον κώδικα:** Τμήματα 12.1–12.4 και 17 — Regression Tests και Final Package Verification.
+- Ελέγχθηκαν η standalone εκτέλεση και η ακεραιότητα των artifacts.
 
-**5. Δοκιμή σε Καθαρό Python Environment**
+**4. Δοκιμή σε Καθαρό Python Environment**
 
-- Δημιουργήθηκε ξεχωριστό Python 3.11 virtual environment.
-- Η εγκατάσταση των pinned dependencies απέτυχε λόγω απαίτησης Python 3.12 ή νεότερης από το συγκεκριμένο XGBoost package.
-- Δημιουργήθηκε ξεχωριστό Python 3.12 environment.
-- Η εγκατάσταση των dependencies προχώρησε.
-- Κατά την εκτέλεση των regression tests παρουσιάστηκαν οκτώ errors σε εννέα tests.
-- Η πλήρης αιτία των errors δεν έχει ακόμη διαγνωστεί.
-- **Σημείο αναφοράς:** Εξωτερική δοκιμή του standalone package σε Python virtual environments, εκτός του training notebook.
+- Στη Python 3.11 παρουσιάστηκε ασυμβατότητα των pinned dependencies.
+- Στη Python 3.12 παρουσιάστηκαν οκτώ errors κατά την εκτέλεση των regression tests.
 
-**6. Τελικός Έλεγχος της Δημοσιευμένης Τεκμηρίωσης**
+**5. Τελικός Έλεγχος της Δημοσιευμένης Τεκμηρίωσης**
 
-**6. Τελικός Έλεγχος της Δημοσιευμένης Τεκμηρίωσης**
+- Ενημερώθηκαν τα README και τα πειραματικά αποτελέσματα της Revision 7.
+- Επιβεβαιώθηκε η συμφωνία των conformal parameters και evaluation metrics με τα αποτελέσματα της v3.
 
-- Ενημερώθηκε το κεντρικό GitHub README.
-- Ενημερώθηκαν τα README του deployment package
-  και του results directory.
-- Δημοσιεύθηκαν τα τελικά v3 artifacts.
-- Επιβεβαιώθηκε η συμφωνία των δημοσιευμένων
-  conformal parameters και evaluation metrics
-  με τα τελικά αποτελέσματα της v3.
-- Η επαλήθευση σε καθαρό Python environment
-  παραμένει εκκρεμότητα.
-- **Σημεία στον κώδικα:** Τμήμα 11.3 και Part 15 — Deployment Documentation και Artifact Export.
-
-### Τελικό Αποτέλεσμα
-
-Οι ονομασίες των βασικών repository folders έχουν διορθωθεί.
-
-Τα τελικά v3 archives δημιουργήθηκαν και ελέγχθηκαν επιτυχώς.
+### Τελικό Αποτέλεσμα της Revision 7
 
 | Verification | Result |
 |---|---|
@@ -1123,15 +1072,12 @@
 | Standalone CLI Verification | PASSED |
 | Reference Comparison | PASSED |
 | Final ZIP Verification | PASSED |
-| Python 3.11 Clean Installation | FAILED — Dependency incompatibility |
+| Python 3.11 Clean Installation | FAILED |
 | Python 3.12 Clean Regression Tests | FAILED — 8 errors |
-| Clean Environment Compatibility | PENDING |
 
-Η λειτουργία του standalone package έχει επιβεβαιωθεί στο development environment.
+Τα προβλήματα συμβατότητας αποτελούσαν εκκρεμότητες κατά την ολοκλήρωση της Revision 7.
 
-Η πλήρης επαλήθευση σε καθαρό Python 3.12 environment παραμένει εκκρεμότητα.
-
-Η εκκρεμότητα αυτή αφορά τη φορητότητα του serialized deployment package και δεν συνεπάγεται από μόνη της μεταβολή των ήδη υπολογισμένων regression ή conformal αποτελεσμάτων.
+Επιλύθηκαν στη Revision 8 με τη δημιουργία του φορητού deployment package v3.1, όπως τεκμηριώνεται στο R8.1.
 
 ---
 
@@ -1211,21 +1157,118 @@
 
 Η μείωση του interval width και του escalation rate αποτελεί σημαντικό πρακτικό αποτέλεσμα για τη λειτουργία του Agent 1.
 
-### Τελικές Εκκρεμότητες
-
-Η επιτυχής επαλήθευση του standalone package
-σε καθαρό Python environment παραμένει η βασική
-τεχνική εκκρεμότητα.
-
-Η Revision 7 υποβάλλεται προς αξιολόγηση
-και έγκριση της μεθοδολογίας του FD001,
-πριν από τη μετάβαση στο FD004.
-
----
 
 # End of Revision 7
 
+---
 
+# Revision 8 — FD001 Portability and Final Reporting Corrections
+
+## Part A — FD001
+
+## 16. R8.1 — Φορητότητα του Standalone Package (v3.1)
+
+### Αρχικό Πρόβλημα
+
+Το deployment package της Revision 7 παρουσίαζε προβλήματα συμβατότητας σε ανεξάρτητα Python environments, λόγω των serialized αρχείων `.joblib` και των συγκεκριμένων εκδόσεων των βιβλιοθηκών.
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Τα έξι εκπαιδευμένα XGBoost μοντέλα αποθηκεύτηκαν σε native JSON format.
+- Οι αντίστοιχοι scalers αποθηκεύτηκαν σε JSON με τις παραμέτρους mean και scale.
+- Προσαρμόστηκαν το `predict.py` και το `requirements.txt`.
+- Ελέγχθηκε η ισοδυναμία των προβλέψεων και των uncertainty outputs σε 3.545 calibration windows από 20 κινητήρες.
+- Πραγματοποιήθηκαν regression tests σε καθαρά Python 3.11 και 3.12 environments.
+
+### Τελικό Αποτέλεσμα
+
+| Verification | Result |
+|---|---|
+| Maximum Absolute Prediction Difference | 0.0000 |
+| Maximum Uncertainty Output Difference | 0.0000 |
+| Escalation Consistency | PASSED |
+| Python 3.11 Regression Tests | 9/9 PASSED |
+| Python 3.12 Regression Tests | 9/9 PASSED |
+
+Η έκδοση v3.1 αποτελεί αποκλειστικά αλλαγή στη συσκευασία και τη φορητότητα του Agent 1.
+
+Δεν πραγματοποιήθηκε επανεκπαίδευση, επαναβαθμονόμηση ή νέα αξιολόγηση στο official FD001 test set.
+
+**Αρχεία τεκμηρίωσης:**
+
+- `agent1_cmapss_package_v3/migration_parity.json`
+- `python_compatibility_tests/`
+
+---
+
+## 17. R8.2 — Repository Organization και Ονομασίες Φακέλων
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Οριστικοποιήθηκαν οι ονομασίες των βασικών repository folders:
+  - `agent1_cmapss_package_v3/`
+  - `cmapss_results_v3/`
+- Αφαιρέθηκαν οι περιττές εκδόσεις του deployment package από την ενεργή δομή του repository.
+- Ενημερώθηκαν το κεντρικό README και οι διαδρομές εκτέλεσης.
+- Δημιουργήθηκαν ξεχωριστοί φάκελοι για την τεκμηρίωση της συμβατότητας Python και των διορθώσεων CV.
+
+### Τελικό Αποτέλεσμα
+
+Η δομή του repository συμφωνεί με τις ζητούμενες ονομασίες.
+
+Το deployment package διατηρεί την εσωτερική έκδοση v3.1, ανεξάρτητα από την ονομασία του φακέλου.
+
+---
+
+## 18. R8.3 — Ενιαία Τυπική Απόκλιση στα Cross-Validation Results
+
+### Αρχικό Πρόβλημα
+
+Η τυπική απόκλιση του CV RMSE εμφανιζόταν διαφορετική κατά την επιλογή μοντέλου και το RUL cap ablation, λόγω της χρήσης διαφορετικών συμβάσεων υπολογισμού.
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Υιοθετήθηκε η δειγματική τυπική απόκλιση (`ddof=1`) για την παρουσίαση όλων των CV αποτελεσμάτων.
+- Ενημερώθηκαν τα αντίστοιχα κελιά του notebook, οι πίνακες, τα διαγράμματα και τα reporting metadata.
+- Οι διορθώσεις υπολογίστηκαν από τα 165 ήδη αποθηκευμένα CV runs των 21 υποψηφίων.
+- Διατηρήθηκε η αρχική συνάθροιση των πέντε folds για ML και των δεκαπέντε fold–seed runs για DL.
+- Επαναϋπολογίστηκε ο κανόνας επιλογής μίας τυπικής απόκλισης.
+
+### Τελικό Αποτέλεσμα
+
+| Metric | Corrected Result |
+|---|---:|
+| Minimum-RMSE Candidate | LSTM / tuned 2 |
+| Minimum Mean RMSE | 15.1691 |
+| Minimum-RMSE Candidate Sample SD | 0.9997 |
+| One-SD Threshold | 16.1688 |
+| Selected Model | XGBoost / tuned 4 |
+| Selected Model Mean RMSE | 15.7735 |
+| Selected Model Sample SD | 1.7203 |
+
+Η διορθωμένη CV RMSE του XGBoost είναι **15.77 ± 1.72 κύκλοι**, σε πλήρη συμφωνία με το RUL cap ablation.
+
+Το σύνολο των επιλέξιμων υποψηφίων και η επιλογή του τελικού μοντέλου παραμένουν αμετάβλητα.
+
+Δεν μεταβλήθηκαν οι εκπαιδευμένες παράμετροι, τα conformal αποτελέσματα ή οι προηγούμενες μετρικές του official test set.
+
+**Αρχεία τεκμηρίωσης:**
+
+- `cv_sd_standardization/update_fd001_r83.py`
+- `cv_sd_standardization/R83_reporting_check.json`
+
+---
+
+## 19. R8.4 — Τελικές Διορθώσεις Τεκμηρίωσης
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Αφαιρέθηκε ο διπλός τίτλος «6. Τελικός Έλεγχος της Δημοσιευμένης Τεκμηρίωσης» από το R7.7.
+- Το αρχείο του Agent 3 διατηρήθηκε αμετάβλητο ως research draft για μελλοντική ανάπτυξη.
+
+---
+
+# End of Revision 8 — Part A (FD001)
 
 
 
