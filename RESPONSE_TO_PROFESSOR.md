@@ -1269,6 +1269,241 @@
 ---
 
 # End of Revision 8 — Part A (FD001)
+---
 
+# Revision 8 — Part B (FD004)
+
+Η υλοποίηση του FD004 πραγματοποιήθηκε αποκλειστικά με τα δεδομένα εκπαίδευσης, διατηρώντας τη βασική μεθοδολογία του FD001.
+
+Οι 249 κινητήρες διαχωρίστηκαν σε 199 development και 50 calibration engines.
+
+Το official FD004 test set δεν έχει χρησιμοποιηθεί.
+
+## 20. F1 — Αναγνώριση Συνθηκών Λειτουργίας
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Εφαρμόστηκε KMeans clustering στα τρία operational settings.
+- Ορίστηκαν έξι operating regimes.
+- Το clustering προσαρμόζεται αποκλειστικά στους training engines κάθε fold.
+- Οι validation και calibration engines δεν συμμετέχουν στο fitting.
+
+### Τελικό Αποτέλεσμα
+
+Επιβεβαιώθηκε η αναγνώριση και των έξι regimes, χωρίς επικάλυψη μεταξύ training και validation engines.
+
+**Σημεία στον κώδικα:** Τμήματα 4.1–4.2 του FD004 notebook.
+
+---
+
+## 21. F2 — Regime-Specific Normalization
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Δημιουργήθηκε ξεχωριστός scaler για κάθε regime.
+- Οι παράμετροι κανονικοποίησης υπολογίζονται αποκλειστικά από τα training δεδομένα κάθε fold.
+- Κάθε fold-model διατηρεί τις δικές του preprocessing παραμέτρους.
+
+### Τελικό Αποτέλεσμα
+
+Η κανονικοποίηση ενίσχυσε την απόλυτη συσχέτιση χαρακτηριστικών αισθητήρων με το RUL.
+
+| Sensor | Raw Correlation | Normalized Correlation |
+|---|---:|---:|
+| Sensor_4 | -0.0582 | -0.7251 |
+| Sensor_11 | -0.0699 | -0.7676 |
+
+Οι παραπάνω συσχετίσεις υπολογίστηκαν διαγνωστικά στο training subset του πρώτου outer fold.
+
+Ελέγχθηκαν 108 εγγραφές του inner-fold regime audit, χωρίς engine overlap.
+
+**Σημεία στον κώδικα:** Τμήματα 4.1–4.7.
+
+---
+
+## 22. F3 — Nested Feature Selection
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Η επιλογή αισθητήρων πραγματοποιείται μέσα στο cross-validation.
+- Χρησιμοποιείται nonlinear feature ranking μέσω Extra Trees.
+- Συγκρίνονται τρεις πολιτικές: all nonconstant sensors, top 14 και top 10.
+- Η επιλογή βασίζεται στο mean endpoint RMSE του inner GroupKFold, χρησιμοποιώντας σταθερό XGBoost proxy.
+
+### Τελικό Αποτέλεσμα
+
+| Outer Fold | Selected Policy |
+|---|---|
+| 1 | Top 14 |
+| 2 | Top 10 |
+| 3 | Top 14 |
+| 4 | Top 14 |
+| 5 | Top 14 |
+
+Κατά το τελικό refit επιλέχθηκαν 17 μη σταθεροί αισθητήρες, συμπεριλαμβανομένου του Sensor_15.
+
+Δεν πραγματοποιήθηκε αποκλεισμός αισθητήρων αποκλειστικά βάσει γραμμικής συσχέτισης.
+
+**Σημεία στον κώδικα:** Τμήματα 4.3–4.7 και 8.2.
+
+---
+
+## 23. F4 — Διαχείριση Σύντομων Ιστορικών
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Συγκρίθηκαν temporal windows μεγέθους 15, 19 και 30 κύκλων.
+- Εφαρμόστηκε first-row left padding για ιστορικά μικρότερα από το επιλεγμένο παράθυρο.
+- Στο CV περιλαμβάνεται τουλάχιστον ένα endpoint πριν από τον κύκλο 30 ανά κινητήρα, όπου είναι διαθέσιμο.
+- Η επιλογή του window πραγματοποιήθηκε αποκλειστικά στο development CV.
+
+### Τελικό Αποτέλεσμα
+
+Το επιλεγμένο τελικό window είναι 30 κύκλοι.
+
+Στο calibration περιλαμβάνονται επτά endpoints με ιστορικό μικρότερο των 30 κύκλων, χωρίς αποκλεισμό κινητήρων.
+
+| Verification | Result |
+|---|---|
+| Short-history padding | PASSED |
+| Excluded calibration engines | 0 |
+| Official test evaluation | NOT PERFORMED |
+
+**Σημεία στον κώδικα:** Τμήματα 4.4–4.7 και 8.2.
+
+---
+
+## 24. F5 — Conformal Calibration και Σταθερότητα του qhat
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Χρησιμοποιήθηκαν 50 ανεξάρτητοι calibration engines.
+- Επιλέχθηκε ένα endpoint ανά κινητήρα με προκαθορισμένο seed 42.
+- Διατηρήθηκε η normalized conformal μεθοδολογία της v3: smooth difficulty και fold-model disagreement.
+- Επαναλήφθηκε η ανάλυση σταθερότητας με 200 endpoint draws.
+
+### Τελικό Αποτέλεσμα
+
+| Metric | Result |
+|---|---:|
+| Nominal Coverage | 90% |
+| Conformal Rank | 46 |
+| qhat | 2.446385 |
+| Calibration PICP | 92% |
+| Calibration MPIW | 54.1834 cycles |
+| Excluded Calibration Engines | 0 |
+
+**Κάλυψη και πλάτος ανά ζώνη RUL:**
+
+| RUL Band | Engines | PICP | MPIW |
+|---|---:|---:|---:|
+| 0–25 | 4 | 100% | 49.26 |
+| 25–50 | 11 | 90.91% | 70.16 |
+| 50–75 | 5 | 100% | 90.78 |
+| 75–100 | 6 | 50% | 55.17 |
+| 100–125 | 24 | 100% | 39.81 |
+
+**Σταθερότητα qhat — 200 κληρώσεις:**
+
+| Method | qhat Sample SD |
+|---|---:|
+| Smooth difficulty only | 0.7797 |
+| Smooth difficulty + disagreement | 0.4908 |
+
+Το τελικό qhat διατηρήθηκε στο προκαθορισμένο seed 42.
+
+Η χαμηλή εμπειρική κάλυψη στη ζώνη 75–100 καταγράφεται ως περιορισμός. Η συγκεκριμένη ζώνη περιλαμβάνει μόνο έξι calibration engines.
+
+Τα calibration αποτελέσματα είναι περιγραφικά και δεν αποτελούν ανεξάρτητη test evaluation.
+
+**Σημεία στον κώδικα:** Τμήματα 9.1–9.6.
+
+---
+
+## 25. F6 — Model Selection και One-Standard-Deviation Rule
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Διατηρήθηκαν οι έξι οικογένειες μοντέλων του FD001.
+- Αξιολογήθηκαν 21 υποψήφιες configurations σε 165 CV runs.
+- Χρησιμοποιήθηκε δειγματική τυπική απόκλιση (`ddof=1`).
+- Εφαρμόστηκε ο ίδιος κανόνας επιλογής μίας τυπικής απόκλισης.
+
+### Τελικό Αποτέλεσμα
+
+| Model | Best CV RMSE Mean ± Sample SD |
+|---|---:|
+| Dummy Regressor | 40.6606 ± 0.5532 |
+| Ridge Regression | 17.5327 ± 0.7584 |
+| Random Forest | 16.4179 ± 0.4949 |
+| XGBoost | 14.9365 ± 0.4601 |
+| CNN | 17.9221 ± 0.9209 |
+| LSTM | 13.7599 ± 0.7818 |
+
+Το one-SD threshold είναι 14.5417 κύκλοι.
+
+Μόνο οι τρεις LSTM configurations βρίσκονται εντός του ορίου.
+
+Επιλέχθηκε το **LSTM / tuned 2**, βάσει του προκαθορισμένου κανόνα επιλογής.
+
+Πραγματοποιήθηκε τελικό refit στους 199 development engines και αποθηκεύτηκαν τα πέντε fold-models. Η μέγιστη διαφορά στους ελέγχους fold-refit και save/load parity ήταν μηδενική.
+
+**Σημεία στον κώδικα:** Parts 7 και 8.
+
+---
+
+## 26. F7 — Κοινός Κώδικας FD001 και FD004
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+Δημιουργήθηκε το κοινό module `cmapss_common.py`, το οποίο χρησιμοποιείται από τα δύο notebooks.
+
+Οι κοινές συναρτήσεις περιλαμβάνουν:
+
+- RUL target construction.
+- Endpoint sampling.
+- Smooth difficulty estimation.
+- Conformal quantile και prediction intervals.
+- Coverage metrics και RUL band analysis.
+- Agent 1 output contract και escalation rules.
+
+Οι dataset-specific preprocessing παράμετροι και τα εκπαιδευμένα μοντέλα παραμένουν ξεχωριστά.
+
+### Τελικό Αποτέλεσμα
+
+Πραγματοποιήθηκε έλεγχος συμφωνίας με τα ήδη αποθηκευμένα FD001 calibration αποτελέσματα.
+
+| Verification | Result |
+|---|---|
+| Shared Module Integrity | PASSED |
+| Frozen Calibration Artifacts | PASSED |
+| RUL Targets and Endpoint Sampling | PASSED |
+| Smooth Difficulty | PASSED |
+| Conformal Quantile and Intervals | PASSED |
+| Coverage Metrics and RUL Bands | PASSED |
+| Escalation Verification | PASSED |
+
+Δεν πραγματοποιήθηκε επανεκπαίδευση του FD001 ή τροποποίηση των εγκεκριμένων frozen artifacts.
+
+**Σημεία στον κώδικα:** `cmapss_common.py` και Part 18 του FD001 notebook.
+
+---
+
+## 27. Συνολική Κατάσταση της Revision 8 — Part B
+
+Ολοκληρώθηκαν η ανάπτυξη, η nested cross-validation διαδικασία, η επιλογή μοντέλου, το conformal calibration και η ενσωμάτωση του κοινού κώδικα.
+
+**Αρχεία τεκμηρίωσης:**
+
+- `Agent_1_C-MAPSS_FD004.ipynb`
+- `Agent_1_C-MAPSS.ipynb`
+- `cmapss_common.py`
+- `cmapss_results_fd004/`
+
+Τα FD004 artifacts έχουν αποθηκευτεί με SHA-256 integrity verification και είναι διαθέσιμα για έλεγχο.
+
+**Το official FD004 test set παραμένει ανέγγιχτο. Η τελική αξιολόγηση θα πραγματοποιηθεί μόνο μετά την έγκριση του επιβλέποντος.**
+
+# End of Revision 8 — Part B (FD004)
 
 
