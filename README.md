@@ -226,6 +226,7 @@ corresponding part of the final v3 notebook.
 | Part 15 | Export of experimental results and deployment artifacts. |
 | Part 16 | Scientific limitations and methodological assumptions. |
 | Part 17 | Final standalone deployment package verification. |
+| Part 18 | Shared code integration and frozen calibration parity verification (Revision 8 / F7). |
 
 ---
 
