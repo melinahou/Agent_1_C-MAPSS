@@ -1,0 +1,15 @@
+Item,Value
+Development engines,199
+Calibration engines,50
+Selected candidate,LSTM / tuned 2
+CV RMSE mean,13.759910640376907
+CV RMSE sample SD,0.7818280863181687
+Final window,30
+Final feature policy,all
+Final sensor count,17
+qhat (seed 42),2.446385048171081
+qhat SD (200 draws),0.4908087839817662
+Calibration PICP,0.92
+Calibration MPIW,54.18342714622397
+Excluded calibration engines,0
+Official test,NOT LOADED — awaiting approval

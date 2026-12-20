@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Dummy Regressor / initial",
+    "model": "Dummy Regressor",
+    "params": {}
+  },
+  {
+    "name": "Ridge Regression / initial",
+    "model": "Ridge Regression",
+    "params": {}
+  },
+  {
+    "name": "Ridge Regression / tuned 1",
+    "model": "Ridge Regression",
+    "params": {
+      "alpha": 0.1
+    }
+  },
+  {
+    "name": "Ridge Regression / tuned 2",
+    "model": "Ridge Regression",
+    "params": {
+      "alpha": 10.0
+    }
+  },
+  {
+    "name": "Ridge Regression / tuned 3",
+    "model": "Ridge Regression",
+    "params": {
+      "alpha": 100.0
+    }
+  },
+  {
+    "name": "Random Forest / initial",
+    "model": "Random Forest",
+    "params": {}
+  },
+  {
+    "name": "Random Forest / tuned 1",
+    "model": "Random Forest",
+    "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 4
+    }
+  },
+  {
+    "name": "Random Forest / tuned 2",
+    "model": "Random Forest",
+    "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 8
+    }
+  },
+  {
+    "name": "Random Forest / tuned 3",
+    "model": "Random Forest",
+    "params": {
+      "max_depth": 12,
+      "min_samples_leaf": 4
+    }
+  },
+  {
+    "name": "Random Forest / tuned 4",
+    "model": "Random Forest",
+    "params": {
+      "max_depth": 12,
+      "min_samples_leaf": 8
+    }
+  },
+  {
+    "name": "XGBoost / initial",
+    "model": "XGBoost",
+    "params": {}
+  },
+  {
+    "name": "XGBoost / tuned 1",
+    "model": "XGBoost",
+    "params": {
+      "max_depth": 3,
+      "n_estimators": 100
+    }
+  },
+  {
+    "name": "XGBoost / tuned 2",
+    "model": "XGBoost",
+    "params": {
+      "max_depth": 3,
+      "n_estimators": 300
+    }
+  },
+  {
+    "name": "XGBoost / tuned 3",
+    "model": "XGBoost",
+    "params": {
+      "max_depth": 4,
+      "n_estimators": 100
+    }
+  },
+  {
+    "name": "XGBoost / tuned 4",
+    "model": "XGBoost",
+    "params": {
+      "max_depth": 4,
+      "n_estimators": 300
+    }
+  },
+  {
+    "name": "LSTM / initial",
+    "model": "LSTM",
+    "params": {}
+  },
+  {
+    "name": "LSTM / tuned 1",
+    "model": "LSTM",
+    "params": {
+      "units_1": 32,
+      "units_2": 16,
+      "dropout_rate": 0.3
+    }
+  },
+  {
+    "name": "LSTM / tuned 2",
+    "model": "LSTM",
+    "params": {
+      "units_1": 64,
+      "units_2": 32,
+      "dropout_rate": 0.4
+    }
+  },
+  {
+    "name": "CNN / initial",
+    "model": "CNN",
+    "params": {}
+  },
+  {
+    "name": "CNN / tuned 1",
+    "model": "CNN",
+    "params": {
+      "filters_1": 32,
+      "filters_2": 16,
+      "dropout_rate": 0.3
+    }
+  },
+  {
+    "name": "CNN / tuned 2",
+    "model": "CNN",
+    "params": {
+      "kernel_size": 5,
+      "dropout_rate": 0.3
+    }
+  }
+]

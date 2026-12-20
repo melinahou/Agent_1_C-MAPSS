@@ -1,0 +1,102 @@
+{
+  "dataset": "FD004",
+  "candidate": {
+    "name": "LSTM / tuned 2",
+    "model": "LSTM",
+    "params": {
+      "units_1": 64,
+      "units_2": 32,
+      "dropout_rate": 0.4
+    }
+  },
+  "model_file": "model.keras",
+  "model_format": "keras",
+  "window": 30,
+  "features": [
+    "Sensor_2",
+    "Sensor_3",
+    "Sensor_4",
+    "Sensor_8",
+    "Sensor_9",
+    "Sensor_11",
+    "Sensor_13",
+    "Sensor_14",
+    "Sensor_15",
+    "Sensor_17"
+  ],
+  "feature_policy": "top10",
+  "padding": "first_row_left",
+  "rul_cap": 125,
+  "seed": 0,
+  "epoch": 4,
+  "ranking": [
+    [
+      "Sensor_11",
+      0.3029588464229568
+    ],
+    [
+      "Sensor_4",
+      0.20362382972433235
+    ],
+    [
+      "Sensor_9",
+      0.08626967804861234
+    ],
+    [
+      "Sensor_17",
+      0.0818079786931613
+    ],
+    [
+      "Sensor_14",
+      0.08093012288943029
+    ],
+    [
+      "Sensor_13",
+      0.046246833650065516
+    ],
+    [
+      "Sensor_15",
+      0.04575902717235389
+    ],
+    [
+      "Sensor_3",
+      0.0412770421477718
+    ],
+    [
+      "Sensor_2",
+      0.03309004545626394
+    ],
+    [
+      "Sensor_8",
+      0.029365954099063566
+    ],
+    [
+      "Sensor_7",
+      0.01761145848280977
+    ],
+    [
+      "Sensor_12",
+      0.017476072026292387
+    ],
+    [
+      "Sensor_6",
+      0.009746770272450465
+    ],
+    [
+      "Sensor_10",
+      0.002632299728690407
+    ],
+    [
+      "Sensor_21",
+      0.000583517910190528
+    ],
+    [
+      "Sensor_20",
+      0.0003957282885970616
+    ],
+    [
+      "Sensor_16",
+      0.0002247949869576178
+    ]
+  ]
+}

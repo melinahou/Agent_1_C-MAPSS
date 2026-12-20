@@ -1,0 +1,605 @@
+[
+  {
+    "agent": "Agent 1",
+    "unit": 7,
+    "cycle": 20,
+    "rul": 122.13197326660156,
+    "lower": 106.64777934044358,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 10,
+    "cycle": 274,
+    "rul": 105.27824401855469,
+    "lower": 52.38176820489501,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 11,
+    "cycle": 198,
+    "rul": 56.911537170410156,
+    "lower": 10.823074340820312,
+    "upper": 103.0,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 16,
+    "cycle": 81,
+    "rul": 106.52607727050781,
+    "lower": 59.504899336031514,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 17,
+    "cycle": 66,
+    "rul": 122.9679946899414,
+    "lower": 115.59908717142662,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 19,
+    "cycle": 181,
+    "rul": 11.773321151733398,
+    "lower": 0.0,
+    "upper": 36.277218867781784,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 20,
+    "cycle": 22,
+    "rul": 70.53871154785156,
+    "lower": 15.405457969529195,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 25,
+    "cycle": 105,
+    "rul": 37.16480255126953,
+    "lower": 7.904527863406894,
+    "upper": 66.42507723913216,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 26,
+    "cycle": 60,
+    "rul": 115.22220611572266,
+    "lower": 82.30995019515704,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 31,
+    "cycle": 25,
+    "rul": 108.05338287353516,
+    "lower": 66.97300061922378,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 34,
+    "cycle": 146,
+    "rul": 112.40473937988281,
+    "lower": 64.36973278030983,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 39,
+    "cycle": 198,
+    "rul": 15.552916526794434,
+    "lower": 0.0,
+    "upper": 45.54846414321061,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 46,
+    "cycle": 237,
+    "rul": 93.81321716308594,
+    "lower": 33.616931892125166,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon",
+      "high_uncertainty"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 56,
+    "cycle": 265,
+    "rul": 43.05857467651367,
+    "lower": 8.020445981465812,
+    "upper": 78.09670337156153,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 61,
+    "cycle": 176,
+    "rul": 63.902671813964844,
+    "lower": 15.01993365365579,
+    "upper": 112.7854099742739,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 68,
+    "cycle": 129,
+    "rul": 36.097999572753906,
+    "lower": 0.0,
+    "upper": 73.18980980554535,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 69,
+    "cycle": 116,
+    "rul": 121.20469665527344,
+    "lower": 104.20498354837441,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 70,
+    "cycle": 24,
+    "rul": 123.92811584472656,
+    "lower": 116.08054246746516,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 97,
+    "cycle": 221,
+    "rul": 49.95042419433594,
+    "lower": 16.318441898121634,
+    "upper": 83.58240649055024,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 98,
+    "cycle": 111,
+    "rul": 120.22198486328125,
+    "lower": 89.93665911807985,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 105,
+    "cycle": 86,
+    "rul": 121.17697143554688,
+    "lower": 106.28089758894028,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 109,
+    "cycle": 121,
+    "rul": 124.35502624511719,
+    "lower": 113.51983457895098,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 112,
+    "cycle": 63,
+    "rul": 120.63935852050781,
+    "lower": 100.20226978006535,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 113,
+    "cycle": 171,
+    "rul": 15.436538696289062,
+    "lower": 0.0,
+    "upper": 45.76517495887424,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 115,
+    "cycle": 103,
+    "rul": 26.968917846679688,
+    "lower": 0.0,
+    "upper": 57.03141814050883,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 119,
+    "cycle": 121,
+    "rul": 92.24241638183594,
+    "lower": 24.57366646261353,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon",
+      "high_uncertainty"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 121,
+    "cycle": 79,
+    "rul": 105.29766845703125,
+    "lower": 65.53522094450256,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 138,
+    "cycle": 147,
+    "rul": 54.03751754760742,
+    "lower": 16.799213423012638,
+    "upper": 91.2758216722022,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 141,
+    "cycle": 109,
+    "rul": 107.50645446777344,
+    "lower": 56.159977057240454,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 159,
+    "cycle": 128,
+    "rul": 123.35633850097656,
+    "lower": 114.7948667616345,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 160,
+    "cycle": 85,
+    "rul": 74.20867919921875,
+    "lower": 26.00132684470983,
+    "upper": 122.41603155372766,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 163,
+    "cycle": 65,
+    "rul": 120.99949645996094,
+    "lower": 96.95053600149674,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 173,
+    "cycle": 43,
+    "rul": 124.0640869140625,
+    "lower": 116.41297392789767,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 174,
+    "cycle": 206,
+    "rul": 123.75669860839844,
+    "lower": 114.27084028279775,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 176,
+    "cycle": 160,
+    "rul": 34.32212829589844,
+    "lower": 0.0,
+    "upper": 69.60751313243175,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 181,
+    "cycle": 9,
+    "rul": 122.47808074951172,
+    "lower": 109.73203873900701,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 184,
+    "cycle": 326,
+    "rul": 21.894954681396484,
+    "lower": 0.0,
+    "upper": 60.401897275665554,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 185,
+    "cycle": 215,
+    "rul": 119.75546264648438,
+    "lower": 86.37437775843944,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 191,
+    "cycle": 83,
+    "rul": 123.74378204345703,
+    "lower": 115.73995917110236,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 194,
+    "cycle": 92,
+    "rul": 73.72640991210938,
+    "lower": 11.962114628875845,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon",
+      "high_uncertainty"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 195,
+    "cycle": 27,
+    "rul": 116.49005126953125,
+    "lower": 86.58431680626495,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 196,
+    "cycle": 132,
+    "rul": 49.68389892578125,
+    "lower": 7.535221510884881,
+    "upper": 91.83257634067762,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 197,
+    "cycle": 120,
+    "rul": 50.79277801513672,
+    "lower": 9.648123495292303,
+    "upper": 91.93743253498113,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 200,
+    "cycle": 80,
+    "rul": 119.80866241455078,
+    "lower": 99.71855829737363,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 201,
+    "cycle": 26,
+    "rul": 121.14215087890625,
+    "lower": 104.56763652279574,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": false,
+    "reason": []
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 202,
+    "cycle": 234,
+    "rul": 11.60582160949707,
+    "lower": 0.0,
+    "upper": 36.121721229806774,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 216,
+    "cycle": 109,
+    "rul": 89.45391845703125,
+    "lower": 39.69157470152865,
+    "upper": 125.0,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 224,
+    "cycle": 240,
+    "rul": 43.21112823486328,
+    "lower": 7.704777250372182,
+    "upper": 78.71747921935437,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 240,
+    "cycle": 102,
+    "rul": 70.16690063476562,
+    "lower": 18.052949412887273,
+    "upper": 122.28085185664398,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  },
+  {
+    "agent": "Agent 1",
+    "unit": 247,
+    "cycle": 165,
+    "rul": 58.757225036621094,
+    "lower": 5.35280611987767,
+    "upper": 112.16164395336452,
+    "coverage": 0.9,
+    "escalate": true,
+    "reason": [
+      "lower_bound_below_warning_horizon"
+    ]
+  }
+]

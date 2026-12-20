@@ -1,0 +1,5 @@
+Subset,Rule,N,Critical,Alarms,False_Alarms,Missed_Critical,Precision,Recall,Escalation_Rate
+One endpoint/engine,Warning only,50,15,25,11,1,0.56,0.9333333333333333,0.5
+One endpoint/engine,Combined,50,15,25,11,1,0.56,0.9333333333333333,0.5
+All windows (diagnostic),Warning only,11955,2500,5133,2651,18,0.4835378920709137,0.9928,0.42936010037641154
+All windows (diagnostic),Combined,11955,2500,5353,2869,16,0.46403885671586026,0.9936,0.4477624424926809
