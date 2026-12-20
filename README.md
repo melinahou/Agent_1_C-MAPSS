@@ -826,29 +826,27 @@ and Python 3.12 environments.
 
 ### 10.1 Scientific Limitations
 
-- Completed experimental evaluation is currently restricted to FD001.
-- The RUL cap of 125 cycles defines a modified prediction objective rather than unrestricted remaining lifetime.
-- The number of independent calibration engines is limited to 20.
+- Official test evaluation has been completed only for FD001.
+- FD004 calibration results are descriptive and do not represent independent test performance.
+- The RUL cap of 125 cycles defines a modified prediction objective.
+- The calibration sets contain 20 engines for FD001 and 50 engines for FD004.
 - Overlapping windows introduce statistical dependence between observations from the same engine.
-- Feature selection was performed before cross-validation.
-- Fold-model disagreement provides an uncertainty proxy, rather than a complete measure of epistemic uncertainty.
-- Conformal prediction provides marginal coverage under exchangeability assumptions, not individual-engine or conditional coverage guarantees.
-- Cross-validation and official test endpoint distributions may differ.
+- Feature selection was performed before cross-validation in FD001, whereas FD004 uses nested feature selection.
+- Fold-model disagreement provides an uncertainty proxy rather than a complete measure of epistemic uncertainty.
+- Conformal prediction provides marginal coverage under exchangeability assumptions, not conditional coverage guarantees.
+- Cross-validation variability includes dependent fold and seed runs.
 - The official FD001 test set was previously examined during earlier revisions.
 - Escalation thresholds have not been optimized using maintenance costs.
-- Zero missed critical engines in the evaluated test sample does not guarantee equivalent future performance.
-- Package compatibility has been verified in Python 3.11 and Python 3.12. Other environments have not been independently verified.
+- The portable FD001 package has been verified in Python 3.11 and Python 3.12.
 - Real-world industrial deployment has not been validated.
 
 ### 10.2 Future Work
 
-- Extension of the experimental framework to FD004.
-- Operating-condition-dependent normalization.
-- Nested feature selection within cross-validation.
-- Evaluation of uncertainty under multiple operating conditions and fault modes.
-- Development of shared C-MAPSS functions for FD001 and FD004.
+- Official FD004 test evaluation following supervisor approval.
+- Standalone FD004 deployment and unified prediction interface.
+- Experimental extensions to FD002 and FD003.
 - Development of Agent 2 for fault diagnosis.
-- Development of Agent 3 for cost-sensitive maintenance decision-making.
+- Development of Agent 3 for cost-sensitive maintenance decisions.
 - Integration and evaluation of the multi-agent predictive maintenance framework.
 - Validation under real-world industrial conditions.
 
