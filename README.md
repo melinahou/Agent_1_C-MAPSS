@@ -36,7 +36,6 @@ predictive maintenance framework.
 [Agent 1 — AI4I Predictive Maintenance](https://github.com/melinahou/Agent_1)
 
 ---
-
 ## 2. Dataset
 
 The project uses the NASA C-MAPSS (Commercial Modular
@@ -57,11 +56,17 @@ Each observation includes:
 - 3 operational settings.
 - 21 sensor measurements.
 
-The current experimental implementation focuses exclusively
-on FD001. The remaining subsets are reserved for future
-experimental extensions.
+The experimental framework currently includes two subsets:
+
+- **FD001:** Completed development, calibration and official test evaluation.
+- **FD004:** Completed development, nested cross-validation and conformal calibration. Official test evaluation remains pending supervisor approval.
+
+Both implementations use shared methodological functions through `cmapss_common.py`, while maintaining independently trained models and dataset-specific preprocessing.
+
+FD002 and FD003 are reserved for future experimental extensions.
 
 ---
+
 
 ## 3. Methodology
 
@@ -164,6 +169,35 @@ in the FD001 exploratory analysis.
 
 The resulting feature set consists of 14 sensor signals.
 
+### 3.4 FD004 Methodological Extension (Revision 8)
+
+The FD004 implementation extends the original FD001 methodology
+to multiple operating conditions and fault modes.
+
+| Parameter | FD004 Configuration |
+|---|---|
+| Development engines | 199 |
+| Calibration engines | 50 |
+| Operating regimes | 6 |
+| Outer cross-validation | 5-fold GroupKFold |
+| Inner preprocessing selection | 3-fold GroupKFold |
+| RUL cap | 125 cycles |
+| Final window size | 30 cycles |
+| Final retained sensors | 17 |
+| Short-history handling | First-row left padding |
+
+The main methodological extensions include:
+
+- KMeans clustering of operational settings into six regimes.
+- Regime-specific sensor normalization fitted exclusively on training engines.
+- Nested feature selection using Extra Trees feature importance and grouped endpoint RMSE.
+- Comparison of feature subsets and temporal windows within inner cross-validation.
+- Inclusion of short histories in validation endpoint sampling.
+- Independent conformal calibration using 50 engines.
+- Shared methodological functions between FD001 and FD004 through `cmapss_common.py`.
+
+All preprocessing and model selection decisions are made
+before official test evaluation.
 ---
 
 ## 4. Implementation Workflow
@@ -484,6 +518,45 @@ a more selective escalation mechanism.
 Scientific visualizations are exported in PDF, SVG
 and high-resolution PNG formats.
 
+### 7.8 FD004 Development & Calibration Results (Revision 8)
+
+#### Model Selection
+
+The same model families and one-standard-deviation selection
+rule are used for FD004.
+
+| Model | CV RMSE Mean ± Sample SD |
+|---|---:|
+| Dummy Regressor | 40.66 ± 0.55 |
+| Ridge Regression | 17.53 ± 0.76 |
+| Random Forest | 16.42 ± 0.49 |
+| XGBoost | 14.94 ± 0.46 |
+| CNN | 17.92 ± 0.92 |
+| LSTM | 13.76 ± 0.78 |
+
+The selected model is **LSTM / tuned 2**, with a one-SD
+selection threshold of 14.5417 cycles.
+
+#### Conformal Calibration
+
+| Metric | Result |
+|---|---:|
+| Calibration engines | 50 |
+| Nominal coverage | 90% |
+| Conformal quantile (qhat) | 2.446385 |
+| Conformal rank | 46 |
+| Calibration PICP | 92% |
+| Calibration MPIW | 54.1834 cycles |
+| qhat sample SD (200 draws) | 0.4908 |
+| Excluded calibration engines | 0 |
+
+Calibration coverage is descriptive and does not constitute
+independent test performance.
+
+The final model, five fold-models and conformal parameters
+are frozen with SHA-256 integrity verification.
+
+**Official FD004 test evaluation: pending supervisor approval.**
 ---
 
 ## 8. Exported Packages & Artifacts
@@ -584,6 +657,30 @@ CV standard deviations follow the sample SD convention (`ddof=1`).
 
 Supporting documentation for the R8.3 reporting correction is available in `cv_sd_standardization/`.
 
+### 8.3 FD004 Development Results
+
+**Directory:** `cmapss_results_fd004/`
+
+The FD004 results package contains the development-only
+experimental outputs and frozen model artifacts.
+
+| Component | Description |
+|---|---|
+| `CV_results/` | Nested preprocessing, model selection, calibration and verification results. |
+| `fd004_frozen_draft/` | Final LSTM model, five fold-models, preprocessing parameters, conformal configuration and integrity hashes. |
+| `figures/` | Scientific visualizations in PDF, SVG and PNG formats. |
+| `README.md` | Folder documentation and evaluation status. |
+
+The common methodological functions are available in
+`cmapss_common.py` at repository level.
+
+FD001 calibration parity verification confirms that the
+shared-code integration preserves the approved calibration
+results without retraining.
+
+The FD004 artifacts are frozen for supervisor review.
+Official test evaluation and standalone FD004 deployment
+remain pending.
 ---
 
 ## 9. Repository Structure & Usage
@@ -594,6 +691,8 @@ Supporting documentation for the R8.3 reporting correction is available in `cv_s
 Agent_1_C-MAPSS/
 |
 |-- Agent_1_C-MAPSS.ipynb
+|-- Agent_1_C-MAPSS_FD004.ipynb
+|-- cmapss_common.py
 |-- README.md
 |-- RESPONSE_TO_PROFESSOR.md
 |
@@ -609,6 +708,12 @@ Agent_1_C-MAPSS/
 |   |-- frozen_artifacts/
 |   |-- official_test/
 |   |-- final_metrics.json
+|   |-- README.md
+|
+|-- cmapss_results_fd004/
+|   |-- CV_results/
+|   |-- fd004_frozen_draft/
+|   |-- figures/
 |   |-- README.md
 |
 |-- agent1_cmapss_package_v3/
@@ -628,68 +733,51 @@ Agent_1_C-MAPSS/
 |   |-- requirements.txt
 |
 |-- python_compatibility_tests/
-|   |-- README.md
-|   |-- test_log_py312.txt
-|   |-- test_log_conversion_env.txt
-|   |-- test_log_v31_py311.txt
-|   |-- test_log_v31_py312.txt
-|
 |-- cv_sd_standardization/
-|   |-- README.md
-|   |-- R83_reporting_check.json
-|   |-- update_fd001_r83.py
-|
 |-- agent3_draft/
-    |-- cost_policy_v1.py
 ```
 
 ### Repository Components
 
-**Main Notebook — `Agent_1_C-MAPSS.ipynb`**
-
-Contains the FD001 model development, cross-validation, uncertainty estimation, conformal calibration and evaluation workflow.
-
-**Dataset — `Data/`**
-
-Contains the NASA C-MAPSS FD001–FD004 datasets.
-
-**Experimental Results — `cmapss_results_v3/`**
-
-Contains experimental results, statistical evaluations, scientific figures and frozen v3 artifacts.
-
-**Standalone Agent — `agent1_cmapss_package_v3/`**
-
-Contains the portable v3.1 deployment package, including native XGBoost models, JSON scalers, conformal configuration and automated regression tests.
-
-**Python Compatibility — `python_compatibility_tests/`**
-
-Contains the original compatibility failure diagnostics and successful v3.1 regression test logs.
-
-**CV Reporting — `cv_sd_standardization/`**
-
-Contains the R8.3 reporting correction script and verification report.
-
-**Agent 3 Research Draft — `agent3_draft/`**
-
-Preserves the original cost-based maintenance optimization code for future Agent 3 development. It is not part of the active Agent 1 pipeline.
-
-**Professor Response — `RESPONSE_TO_PROFESSOR.md`**
-
-Documents the methodological revisions, implemented corrections and verification results.
+| Component | Description |
+|---|---|
+| `Agent_1_C-MAPSS.ipynb` | FD001 development, calibration and official test evaluation. |
+| `Agent_1_C-MAPSS_FD004.ipynb` | FD004 development, nested cross-validation and calibration. |
+| `cmapss_common.py` | Shared methodological functions for both notebooks. |
+| `Data/` | NASA C-MAPSS datasets. |
+| `cmapss_results_v3/` | FD001 experimental results and frozen artifacts. |
+| `cmapss_results_fd004/` | FD004 development results and frozen draft artifacts. |
+| `agent1_cmapss_package_v3/` | Portable FD001 deployment package, artifact version v3.1. |
+| `python_compatibility_tests/` | Python compatibility and regression test logs. |
+| `cv_sd_standardization/` | R8.3 reporting correction and verification. |
+| `agent3_draft/` | Research draft for future cost-based maintenance decisions. |
+| `RESPONSE_TO_PROFESSOR.md` | Methodological revisions and verification results. |
 
 ### 9.2 Notebook Execution
 
-1. Open `Agent_1_C-MAPSS.ipynb` in Google Colab.
-2. Upload the required FD001 dataset files:
-   - `train_FD001.txt`
-   - `test_FD001.txt`
-   - `RUL_FD001.txt`
-3. Install the required Python dependencies.
-4. Execute the notebook sequentially to reproduce the original development workflow.
+Both notebooks use Google Colab and the shared
+`cmapss_common.py` module.
 
-The portable v3.1 package and R8.3 reporting corrections were produced separately from the original v3 notebook export.
+**FD001:**
 
-### 9.3 Standalone Execution
+- Open `Agent_1_C-MAPSS.ipynb`.
+- Upload `train_FD001.txt`, `test_FD001.txt`, `RUL_FD001.txt`
+  and `cmapss_common.py` to the Colab working directory.
+- Execute the notebook sequentially in a separate workspace
+  when full experimental reproduction is required.
+
+The approved FD001 frozen artifacts must be preserved.
+
+**FD004:**
+
+- Open `Agent_1_C-MAPSS_FD004.ipynb`.
+- Upload `train_FD004.txt` and `cmapss_common.py`.
+- Execute the development-only workflow.
+
+The official FD004 test data must not be loaded
+before supervisor approval.
+
+### 9.3 Standalone Execution (FD001)
 
 Navigate to the deployment directory:
 
@@ -715,14 +803,16 @@ Generate a prediction using an engine input CSV:
 python predict.py example_engine.csv
 ```
 
-The input CSV must contain the required operational features for a single engine with at least 30 consecutive operating cycles.
+The input CSV must contain the required operational features
+for a single engine with at least 30 consecutive cycles.
 
-The standalone package does not require model retraining or execution of the original notebook.
+The standalone FD001 package does not require model retraining
+or execution of the original notebook.
 
-Successful execution has been verified in clean Python 3.11 and Python 3.12 environments.
+Successful execution has been verified in clean Python 3.11
+and Python 3.12 environments.
 
 ---
-
 ## 10. Scientific Limitations & Future Work
 
 ### 10.1 Scientific Limitations
