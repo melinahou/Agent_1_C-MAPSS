@@ -1,0 +1,14 @@
+{
+  "training_sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218",
+  "frozen_files_verified": 23,
+  "source_oof_git_blob": "3e6302f76c5af5ab5880e9abdae936c6a00b87a1",
+  "source_calibration_git_blob": "488c4e9042cbacc5790c91d2b28fe8d272b96f79",
+  "qhat_unchanged": 2.446385048171081,
+  "spread_limit_unchanged": 8.908167857534693,
+  "frozen_artifacts_unchanged": true,
+  "official_test_accessed": false,
+  "retraining_performed": false,
+  "recalibration_performed": false,
+  "fault_mode_labels_available": false,
+  "note": "Exploratory calibration-case analysis; no modification or selection based on calibration."
+}
