@@ -169,7 +169,7 @@ in the FD001 exploratory analysis.
 
 The resulting feature set consists of 14 sensor signals.
 
-### 3.4 FD004 Methodological Extension (Revision 8)
+### 3.4 FD004 Methodological Extension (Revisions 8–9)
 
 The FD004 implementation extends the original FD001 methodology
 to multiple operating conditions and fault modes.
@@ -195,6 +195,30 @@ The main methodological extensions include:
 - Inclusion of short histories in validation endpoint sampling.
 - Independent conformal calibration using 50 engines.
 - Shared methodological functions between FD001 and FD004 through `cmapss_common.py`.
+
+#### Preprocessing Selection Clarification (R9.2)
+
+Preprocessing policies are ranked by mean inner-CV endpoint RMSE.
+Exact ties are resolved by preferring fewer features, shorter
+windows and finally the policy name.
+
+| Feature Policy | Mean Inner-CV RMSE |
+|---|---:|
+| All 17 nonconstant sensors | 17.3754 |
+| Top 14 sensors | 17.3794 |
+
+The difference of approximately 0.0040 cycles is negligible
+relative to the observed cross-validation variability.
+
+Four of the five outer folds selected the top-14 sensor policy.
+Nested cross-validation evaluates the preprocessing selection
+procedure rather than a single fixed feature subset.
+
+The preprocessing search uses a fixed XGBoost proxy,
+whereas the final selected predictive model is LSTM.
+
+The original selection of 17 sensors and a 30-cycle window
+remains unchanged.
 
 All preprocessing and model selection decisions are made
 before official test evaluation.
@@ -557,6 +581,43 @@ independent test performance.
 The final model, five fold-models and conformal parameters
 are frozen with SHA-256 integrity verification.
 
+### 7.9 FD004 Calibration Diagnostics (Revision 9)
+
+A read-only diagnostic investigation was performed on
+calibration engines 17, 105 and 185.
+
+| Engine | Actual RUL | Predicted RUL |
+|---|---:|---:|
+| 17 | 85 | 122.97 |
+| 105 | 84 | 121.18 |
+| 185 | 44 | 119.76 |
+
+All 1,990 development out-of-fold endpoints were examined.
+
+Among the 947 endpoints with predicted RUL of at least
+115 cycles, none had an actual RUL of 50 cycles or less.
+The minimum actual RUL within this group was 76 cycles.
+
+Engine 185 exhibited an abrupt multivariate sensor change
+between cycles 196 and 197 without a change in operating regime.
+
+All 17 selected sensors showed changes outside the observed
+ranges of the corresponding RUL-matched development windows.
+
+The conformal interval for engine 185 was [86.37, 125] cycles.
+Neither escalation condition was triggered.
+
+These findings indicate an atypical sensor trajectory but
+do not establish a specific fault mode or causal mechanism.
+
+No model modification, recalibration or calibration-driven
+method selection was performed.
+
+Detailed results and visualizations are available in
+`r9_1_calibration_diagnostics/`.
+
+The findings remain subject to supervisor review.
+
 **Official FD004 test evaluation: pending supervisor approval.**
 ---
 
@@ -679,13 +740,48 @@ FD001 calibration parity verification confirms that the
 shared-code integration preserves the approved calibration
 results without retraining.
 
+### 8.4 FD004 Reproducibility Verification (Revision 9)
+
+A complete notebook restart and sequential execution
+was performed in a separate output directory.
+
+| Verification | Result |
+|---|---|
+| Sequential code-cell execution | 46/46 |
+| Saved execution errors | 0 |
+| Signature-verified CV checkpoints | 165/165 |
+| Frozen artifact integrity | 23/23 in each archive |
+| Frozen files byte agreement | 16/23 |
+| Model weights agreement | 6/6 |
+| CV results agreement | 53/53 |
+| Conformal parameters | IDENTICAL |
+| PNG figures agreement | 8/8 |
+
+The 165 cross-validation runs were resumed from verified
+checkpoints rather than trained from scratch.
+
+The final model and five fold-models were refitted and serialized.
+
+Differences in the outer Keras file hashes originate from
+serialization metadata and runtime-specific object identifiers.
+All six internal model weight files remain byte-identical.
+
+The original Revision 8 frozen artifacts remain the
+authoritative reference.
+
+Supporting documentation:
+
+- `r9_1_calibration_diagnostics/`: Calibration case analysis.
+- `r9_3_reproducibility/`: Reproducibility scripts and verification reports.
+
+The approved FD001 implementation remains unchanged.
+
 The FD004 artifacts are frozen for supervisor review.
 Official test evaluation and standalone FD004 deployment
 remain pending.
 ---
 
 ## 9. Repository Structure & Usage
-
 ### 9.1 Repository Structure
 
 ```text
@@ -744,6 +840,26 @@ Agent_1_C-MAPSS/
 |   |-- README.md
 |   |-- R83_reporting_check.json
 |   |-- update_fd001_r83.py
+|
+|-- r9_1_calibration_diagnostics/
+|   |-- README.md
+|   |-- analyze_fd004_r91.py
+|   |-- r91_oof_summary.csv
+|   |-- r91_case_summary.csv
+|   |-- r91_regime_counts.csv
+|   |-- r91_sensor_change_summary.csv
+|   |-- r91_unit185_transition.csv
+|   |-- r91_case_analysis.png
+|   |-- r91_case_analysis.pdf
+|   |-- r91_case_analysis.svg
+|   |-- r91_integrity_check.json
+|
+|-- r9_3_reproducibility/
+|   |-- README.md
+|   |-- verify_fd004_r93.py
+|   |-- r93_comparison.json
+|   |-- r93_notebook_execution_check.json
+|
 |-- agent3_draft/
 ```
 
@@ -756,12 +872,15 @@ Agent_1_C-MAPSS/
 | `cmapss_common.py` | Shared methodological functions for both notebooks. |
 | `Data/` | NASA C-MAPSS datasets. |
 | `cmapss_results_v3/` | FD001 experimental results and frozen artifacts. |
-| `cmapss_results_fd004/` | FD004 development results and frozen draft artifacts. |
+| `cmapss_results_fd004/` | FD004 development results and original frozen artifacts. |
 | `agent1_cmapss_package_v3/` | Portable FD001 deployment package, artifact version v3.1. |
 | `python_compatibility_tests/` | Python compatibility and regression test logs. |
 | `cv_sd_standardization/` | R8.3 reporting correction and verification. |
+| `r9_1_calibration_diagnostics/` | FD004 calibration case analysis and diagnostic visualizations. |
+| `r9_3_reproducibility/` | FD004 notebook execution and artifact reproducibility verification. |
 | `agent3_draft/` | Research draft for future cost-based maintenance decisions. |
 | `RESPONSE_TO_PROFESSOR.md` | Methodological revisions and verification results. |
+
 
 ### 9.2 Notebook Execution
 
@@ -833,16 +952,21 @@ and Python 3.12 environments.
 - The calibration sets contain 20 engines for FD001 and 50 engines for FD004.
 - Overlapping windows introduce statistical dependence between observations from the same engine.
 - Feature selection was performed before cross-validation in FD001, whereas FD004 uses nested feature selection.
+- FD004 preprocessing selection uses an XGBoost proxy rather than the final LSTM architecture.
 - Fold-model disagreement provides an uncertainty proxy rather than a complete measure of epistemic uncertainty.
 - Conformal prediction provides marginal coverage under exchangeability assumptions, not conditional coverage guarantees.
 - Cross-validation variability includes dependent fold and seed runs.
 - The official FD001 test set was previously examined during earlier revisions.
+- FD004 engine 185 demonstrates that atypical sensor trajectories may lead to substantial RUL overestimation without triggering escalation.
+- The dataset does not provide per-engine fault-mode labels for causal interpretation of the calibration cases.
+- Revision 9 reproducibility verification reused signature-matched CV checkpoints rather than repeating the entire CV training process.
 - Escalation thresholds have not been optimized using maintenance costs.
 - The portable FD001 package has been verified in Python 3.11 and Python 3.12.
 - Real-world industrial deployment has not been validated.
 
 ### 10.2 Future Work
 
+- Supervisor review of the FD004 calibration diagnostic findings.
 - Official FD004 test evaluation following supervisor approval.
 - Standalone FD004 deployment and unified prediction interface.
 - Experimental extensions to FD002 and FD003.
@@ -852,6 +976,5 @@ and Python 3.12 environments.
 - Validation under real-world industrial conditions.
 
 ---
-
 
 
