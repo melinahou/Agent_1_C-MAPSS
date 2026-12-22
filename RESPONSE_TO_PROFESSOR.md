@@ -1557,7 +1557,8 @@
 | Verification | Result |
 |---|---|
 | Sequential Cell Execution | 46/46 |
-| Frozen Artifact Integrity | 23/23 |
+| Frozen Artifact Integrity | 23/23 in each archive |
+| Frozen Files Byte Agreement | 16/23 |
 | Model Weights Agreement | 6/6 |
 | CV Results Agreement | 53/53 |
 | Conformal Parameters | IDENTICAL |
