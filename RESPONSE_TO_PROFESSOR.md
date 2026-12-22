@@ -1546,4 +1546,37 @@
 μοντέλο είναι LSTM.
 
 Η αρχική επιλογή χαρακτηριστικών παραμένει αμετάβλητη.
+---
 
+## 30. R9.3 — FD004 Reproducibility Check
+
+Πραγματοποιήθηκε Restart & Run All του FD004
+σε ξεχωριστό directory, χωρίς αντικατάσταση
+των εγκεκριμένων frozen artifacts.
+
+| Verification | Result |
+|---|---|
+| Sequential Cell Execution | 46/46 |
+| Frozen Artifact Integrity | 23/23 |
+| Model Weights Agreement | 6/6 |
+| CV Results Agreement | 53/53 |
+| Conformal Parameters | IDENTICAL |
+
+Τα 165 CV checkpoints επαναχρησιμοποιήθηκαν
+με έλεγχο των αντίστοιχων υπογραφών.
+
+Οι διαφορές στα SHA-256 hashes των αρχείων
+.keras οφείλονται σε metadata αποθήκευσης
+και runtime-specific object identifiers.
+
+Τα εσωτερικά βάρη των έξι μοντέλων είναι
+απολύτως πανομοιότυπα.
+
+Διατηρούνται τα αρχικά frozen artifacts
+της Revision 8.
+
+**Αρχεία τεκμηρίωσης:** `r9_3_reproducibility/`
+
+Το official FD004 test set παραμένει ανέγγιχτο.
+
+# End of Revision 9
