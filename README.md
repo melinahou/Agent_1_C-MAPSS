@@ -293,7 +293,8 @@ approval, without retraining or post-test optimization.
 
 ### 5.1 Machine Learning Models
 
-The following regression models are evaluated:
+The following regression models are evaluated for both
+FD001 and FD004:
 
 - Dummy Regressor.
 - Ridge Regression.
@@ -308,13 +309,23 @@ statistical baselines and nonlinear ensemble methods.
 
 Two Deep Learning architectures are investigated:
 
-| Architecture | Initial Trainable Parameters |
+| Architecture | Initial Trainable Parameters (FD001) |
 |---|---:|
 | Long Short-Term Memory (LSTM) | 33,185 |
 | One-Dimensional CNN (1D-CNN) | 9,473 |
 
-Both architectures use multivariate time-series inputs
-with a shape of (30, 14).
+The final preprocessing configurations differ between
+the two datasets:
+
+| Parameter | FD001 | FD004 |
+|---|---:|---:|
+| Window Size | 30 | 30 |
+| Retained Features | 14 | 17 |
+| Input Shape | (30, 14) | (30, 17) |
+
+For FD004, input dimensions may vary across
+cross-validation folds due to nested preprocessing
+and feature selection.
 
 The training configuration includes:
 
@@ -327,9 +338,10 @@ The training configuration includes:
 An internal validation subset is used for early stopping,
 separately from the held-out cross-validation fold.
 
-### 5.3 Model Selection
+### 5.3 FD001 Model Selection
 
-Model selection and hyperparameter optimization are restricted to the 80 development engines.
+Model selection and hyperparameter optimization are
+restricted to the 80 development engines.
 
 Five-fold engine-level cross-validation is applied.
 Each held-out engine contributes 10 sampled prediction endpoints.
@@ -341,15 +353,22 @@ Predictive performance is evaluated using:
 - Coefficient of Determination (R²).
 - Asymmetric NASA scoring function.
 
-The primary model selection criterion is mean cross-validation RMSE.
+The primary model selection criterion is mean
+cross-validation RMSE.
 
-Cross-validation variability is reported using sample standard deviation (`ddof=1`) across five folds for ML models and 15 fold–seed runs for DL models.
+Cross-validation variability is reported using sample
+standard deviation (`ddof=1`) across five folds for ML
+models and 15 fold–seed runs for DL models.
 
-The one-standard-deviation selection rule considers candidates whose mean RMSE is within one sample standard deviation of the minimum-RMSE candidate.
+The one-standard-deviation selection rule considers
+candidates whose mean RMSE is within one sample
+standard deviation of the minimum-RMSE candidate.
 
-Among eligible candidates, a predefined complexity ranking favors simpler models.
+Among eligible candidates, a predefined complexity
+ranking favors simpler models.
 
-The selected model is **XGBoost**, configured with:
+The selected model is **XGBoost / tuned 4**,
+configured with:
 
 | Hyperparameter | Selected Value |
 |---|---:|
@@ -359,15 +378,51 @@ The selected model is **XGBoost**, configured with:
 | `subsample` | 0.8 |
 | `colsample_bytree` | 0.8 |
 
-The selected XGBoost configuration achieves a mean cross-validation RMSE of **15.77 ± 1.72 cycles**.
+The selected XGBoost configuration achieves a mean
+cross-validation RMSE of **15.77 ± 1.72 cycles**.
 
-Following the R8.3 reporting correction, the one-SD threshold is 16.1688 cycles. The eligible candidates and the final model selection remain unchanged.
+Following the R8.3 reporting correction, the one-SD
+threshold is 16.1688 cycles. The eligible candidates
+and final model selection remain unchanged.
 
-After model selection, the model is refitted using all 80 development engines.
+After model selection, the model is refitted using
+all 80 development engines.
 
-The fitted model and preprocessing scaler are frozen before independent conformal calibration and official test evaluation.
+### 5.4 FD004 Model Selection
 
-Predicted RUL values are constrained to the interval [0, 125] cycles.
+Model selection and hyperparameter optimization are
+restricted to the 199 development engines.
+
+The same six model families and 21 configurations
+are evaluated using five-fold grouped cross-validation
+and the one-standard-deviation selection rule.
+
+Operating-regime normalization, feature selection
+and window selection are performed within the
+nested preprocessing procedure.
+
+The selected model is **LSTM / tuned 2**,
+configured with:
+
+| Hyperparameter | Selected Value |
+|---|---:|
+| First LSTM Layer Units | 64 |
+| Second LSTM Layer Units | 32 |
+| Dropout Rate | 0.4 |
+
+The selected LSTM configuration achieves a mean
+cross-validation RMSE of **13.76 ± 0.78 cycles**,
+with a one-SD selection threshold of 14.5417 cycles.
+
+The final model is refitted using all 199 development
+engines, with 17 sensors and a 30-cycle input window.
+
+For both datasets, the fitted models and preprocessing
+parameters are frozen before independent conformal
+calibration and official test evaluation.
+
+Predicted RUL values are constrained to the interval
+[0, 125] cycles.
 
 ---
 
