@@ -673,8 +673,6 @@ method selection was performed.
 Detailed results and visualizations are available in
 `r9_1_calibration_diagnostics/`.
 
-The findings remain subject to supervisor review.
-
 The Revision 9 findings were approved by the supervisor
 before the official FD004 test evaluation in Revision 10.
 
@@ -953,20 +951,6 @@ Agent_1_C-MAPSS/
 |   |-- Data_003/
 |   |-- Data_004/
 |
-|-- cmapss_results_v3/
-|   |-- cross_validation/
-|   |-- figures/
-|   |-- frozen_artifacts/
-|   |-- official_test/
-|   |-- final_metrics.json
-|   |-- README.md
-|
-|-- cmapss_results_fd004/
-|   |-- CV_results/
-|   |-- fd004_frozen_draft/
-|   |-- figures/
-|   |-- README.md
-|
 |-- agent1_cmapss_package_v3/
 |   |-- README.md
 |   |-- model.json
@@ -982,6 +966,60 @@ Agent_1_C-MAPSS/
 |   |-- test_agent.py
 |   |-- reference_cases.json
 |   |-- requirements.txt
+|   |-- __pycache__/
+|
+|-- cmapss_results_v3/
+|   |-- cross_validation/
+|   |   |-- cap_ablation/
+|   |   |-- hyperparameter_search/
+|   |   |-- revision7_staging/
+|   |-- figures/
+|   |-- frozen_artifacts/
+|   |   |-- fold_models/
+|   |-- official_test/
+|   |-- final_metrics.json
+|   |-- README.md
+|
+|-- cmapss_results_fd004/
+|   |-- CV_results/
+|   |-- fd004_frozen_draft/
+|   |   |-- final/
+|   |   |-- fold_models/
+|   |   |   |-- fold_1/
+|   |   |   |-- fold_2/
+|   |   |   |-- fold_3/
+|   |   |   |-- fold_4/
+|   |   |   |-- fold_5/
+|   |   |-- integrity_hashes.json
+|   |   |-- point_model_hashes.json
+|   |   |-- run_metadata.json
+|   |-- figures/
+|   |-- README.md
+|
+|-- cmapss_results_fd004_official_test/
+|   |-- official_test/
+|   |   |-- figures/
+|   |   |-- README.md
+|   |   |-- test_protocol.json
+|   |   |-- pretest_integrity.json
+|   |   |-- model_preflight.json
+|   |   |-- test_access_started.json
+|   |   |-- test_inference_evidence.json
+|   |   |-- predictions_before_labels.csv
+|   |   |-- test_predictions.csv
+|   |   |-- test_metrics.csv
+|   |   |-- test_coverage_by_band.csv
+|   |   |-- test_escalation_metrics.csv
+|   |   |-- test_escalation_reason_counts.csv
+|   |   |-- test_missed_critical_engines.csv
+|   |   |-- test_false_alarm_engines.csv
+|   |   |-- test_short_history_metrics.csv
+|   |   |-- test_short_history_predictions.csv
+|   |   |-- bootstrap_results.csv
+|   |   |-- bootstrap_confidence_intervals.csv
+|   |   |-- fd001_fd004_comparison.csv
+|   |   |-- comparison_notes.json
+|   |   |-- integrity_hashes.json
 |
 |-- python_compatibility_tests/
 |   |-- README.md
@@ -1014,19 +1052,8 @@ Agent_1_C-MAPSS/
 |   |-- r93_comparison.json
 |   |-- r93_notebook_execution_check.json
 |
-|-- cmapss_results_fd004/
-|   |-- CV_results/
-|   |-- fd004_frozen_draft/
-|   |-- figures/
-|   |-- official_test/
-|   |   |-- figures/
-|   |   |-- README.md
-|   |   |-- test_metrics.csv
-|   |   |-- fd001_fd004_comparison.csv
-|   |   |-- integrity_hashes.json
-|   |   |-- ...
-|   |-- README.md
 |-- agent3_draft/
+|   |-- cost_policy_v1.py
 ```
 
 ### Repository Components
@@ -1037,17 +1064,18 @@ Agent_1_C-MAPSS/
 | `Agent_1_C-MAPSS_FD004.ipynb` | FD004 development, nested cross-validation, calibration and official test evaluation. |
 | `cmapss_common.py` | Shared methodological functions for both notebooks. |
 | `Data/` | NASA C-MAPSS datasets. |
-| `cmapss_results_v3/` | FD001 experimental results and frozen artifacts. |
-| `cmapss_results_fd004/` | FD004 experimental results, original frozen artifacts and final official test results. |
 | `agent1_cmapss_package_v3/` | Portable FD001 deployment package, artifact version v3.1. |
+| `cmapss_results_v3/` | FD001 experimental results, frozen artifacts and official test evaluation. |
+| `cmapss_results_fd004/` | FD004 development and calibration results and original Revision 8 frozen artifacts. |
+| `cmapss_results_fd004_official_test/` | Revision 10 official FD004 test results, bootstrap confidence intervals, escalation analysis and FD001–FD004 comparative evaluation. |
 | `python_compatibility_tests/` | Python compatibility and regression test logs. |
-| `cv_sd_standardization/` | R8.3 reporting correction and verification. |
+| `cv_sd_standardization/` | R8.3 cross-validation reporting correction and verification. |
 | `r9_1_calibration_diagnostics/` | FD004 calibration case analysis and diagnostic visualizations. |
 | `r9_3_reproducibility/` | FD004 notebook execution and artifact reproducibility verification. |
 | `agent3_draft/` | Research draft for future cost-based maintenance decisions. |
-| `RESPONSE_TO_PROFESSOR.md` | Methodological revisions and verification results. |
 | `test_protocol.json` | Pre-registered FD004 official test evaluation protocol. |
-
+| `README.md` | Project documentation. |
+| `RESPONSE_TO_PROFESSOR.md` | Methodological revisions and verification results. |
 
 ### 9.2 Notebook Execution
 
