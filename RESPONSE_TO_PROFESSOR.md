@@ -1581,3 +1581,204 @@
 Το official FD004 test set παραμένει ανέγγιχτο.
 
 # End of Revision 9
+
+---
+
+# Revision 10 — Official FD004 Test Evaluation
+
+## 31. R10.1 — Προκαθορισμένο Πρωτόκολλο Αξιολόγησης
+
+Πριν από οποιαδήποτε πρόσβαση στο official FD004 test set,
+δημιουργήθηκε και δημοσιεύθηκε το `test_protocol.json`.
+
+Το πρωτόκολλο καθορίζει τις μετρικές, τη σειρά εκτέλεσης,
+τους κανόνες escalation και τη διαδικασία bootstrap.
+
+| Verification | Date / Time (Greek local time) |
+|---|---|
+| Test protocol commit | 26/12/2026 — 21:42:43 |
+| Frozen artifact verification | 26/12/2026 — 21:46:31 |
+| Official test access | 26/12/2026 — 21:50:49 |
+
+**Protocol commit:** [bbdc58b](https://github.com/melinahou/Agent_1_C-MAPSS/commit/bbdc58b0d3746357617030be948d0c03fc7c0a77)
+
+Επιβεβαιώθηκε επομένως ότι το πρωτόκολλο δημοσιεύθηκε
+πριν από την επίσημη αξιολόγηση.
+
+**Σημεία στον κώδικα:** Τμήμα 13.1.
+
+---
+
+## 32. R10.2 — Official Test Evaluation του FD004
+
+Χρησιμοποιήθηκαν αποκλειστικά τα αρχικά frozen artifacts
+της Revision 8 και όχι εκείνα του Revision 9 replay.
+
+Πριν από την αξιολόγηση επαληθεύτηκαν και τα 23 SHA-256 hashes
+και ελέγχθηκε η συμφωνία των calibration predictions.
+
+| Verification | Result |
+|---|---|
+| Original Frozen Artifact Integrity | 23/23 PASSED |
+| Frozen Models Loaded | 6/6 |
+| Calibration Prediction Parity | PASSED |
+| Evaluated Engines | 248 |
+| Excluded Engines | 0 |
+| Short-History Engines | 11 |
+| Official Test Evaluations | 1 |
+
+Χρησιμοποιήθηκε ένα endpoint ανά κινητήρα, στον τελευταίο
+διαθέσιμο κύκλο. Οι προβλέψεις και τα escalation decisions
+αποθηκεύτηκαν πριν από τη φόρτωση των πραγματικών RUL labels.
+
+### 32.1 Τελικά Αποτελέσματα
+
+| Metric | FD004 Official Test |
+|---|---:|
+| RMSE | 15.2210 |
+| MAE | 10.9547 |
+| R² | 0.8746 |
+| NASA Score | 1322.6684 |
+| Nominal Coverage | 90% |
+| PICP | 95.16% |
+| MPIW | 54.4983 cycles |
+
+### 32.2 Bootstrap Confidence Intervals
+
+Πραγματοποιήθηκε engine-level percentile bootstrap,
+με 2.000 επαναλήψεις και random seed 42.
+
+| Metric | 95% Confidence Interval |
+|---|---:|
+| RMSE | 13.4241–16.9108 |
+| MAE | 9.6154–12.2238 |
+| R² | 0.8362–0.9071 |
+| NASA Score | 870.6487–1858.9728 |
+| PICP | 92.34%–97.58% |
+| MPIW | 50.8491–58.0863 |
+
+### 32.3 Coverage ανά ζώνη RUL
+
+| RUL Band | Engines | PICP | MPIW |
+|---|---:|---:|---:|
+| [0,25) | 49 | 100% | 46.27 |
+| [25,50) | 30 | 100% | 76.17 |
+| [50,75) | 26 | 96.15% | 87.79 |
+| [75,100) | 41 | 80.49% | 69.99 |
+| [100,126) | 102 | 97.06% | 37.36 |
+
+Η συνολική εμπειρική κάλυψη υπερβαίνει τον ονομαστικό
+στόχο του 90%. Η χαμηλότερη κάλυψη στη ζώνη 75–100
+καταγράφεται ως περιορισμός.
+
+### 32.4 Escalation Analysis
+
+| Metric | Result |
+|---|---:|
+| Critical Engines | 79 |
+| Escalated Engines | 132 |
+| Missed Critical Engines | 0 |
+| False Alarms | 53 |
+| Precision | 59.85% |
+| Recall | 100% |
+| Escalation Rate | 53.23% |
+
+| Trigger | Engines |
+|---|---:|
+| Warning only | 100 |
+| High uncertainty only | 2 |
+| Both rules | 30 |
+| No escalation | 116 |
+
+Ο συνδυαστικός κανόνας εντόπισε και τους 79 κρίσιμους
+κινητήρες στο συγκεκριμένο test sample.
+
+Ο κανόνας high_uncertainty πρόσθεσε δύο false alarms,
+χωρίς να εντοπίσει επιπλέον κρίσιμους κινητήρες έναντι
+του warning rule.
+
+Τα αποτελέσματα καταγράφονται χωρίς τροποποίηση
+των escalation thresholds.
+
+### 32.5 Αξιολόγηση Σύντομων Ιστορικών
+
+| Metric | Short Histories (<30 cycles) |
+|---|---:|
+| Evaluated Engines | 11 |
+| RMSE | 9.2908 |
+| MAE | 4.0197 |
+| R² | -40.7782 |
+| NASA Score | 10.5994 |
+| PICP | 100% |
+| MPIW | 18.8499 |
+| Critical Engines | 0 |
+| False Alarms | 1 |
+
+Το αρνητικό R² της συγκεκριμένης υποομάδας συνδέεται
+με την ιδιαίτερα περιορισμένη διακύμανση του πραγματικού
+capped RUL, καθώς 9 από τους 11 κινητήρες έχουν RUL 125.
+
+Δεν υπήρχαν κρίσιμοι κινητήρες στην υποομάδα,
+οπότε το recall δεν ορίζεται.
+
+**Σημεία στον κώδικα:** Τμήματα 13.2–13.5.
+
+---
+
+## 33. R10.3 — Συγκριτική Αξιολόγηση FD001 και FD004
+
+Τα αποτελέσματα του FD001 αντλήθηκαν από τα ήδη εγκεκριμένα
+αρχεία, χωρίς νέα εκπαίδευση ή αξιολόγηση.
+
+| Dataset | Stage | Engines | RMSE | MAE | R² | PICP | MPIW |
+|---|---|---:|---:|---:|---:|---:|---:|
+| FD001 | CV | 80 | 15.77 ± 1.72 | 12.10 | 0.8513 | — | — |
+| FD001 | Calibration | 20 | 14.70 | 11.53 | 0.8745 | 95% | 40.52 |
+| FD001 | Test | 100 | 13.05 | 9.59 | 0.8940 | 96% | 43.14 |
+| FD004 | CV | 199 | 13.76 ± 0.78 | 9.16 | 0.8848 | — | — |
+| FD004 | Calibration | 50 | 21.75 | 14.96 | 0.7182 | 92% | 54.18 |
+| FD004 | Test | 248 | 15.22 | 10.95 | 0.8746 | 95.16% | 54.50 |
+
+Ο FD004 εμφανίζει υψηλότερο test RMSE και μεγαλύτερο μέσο
+πλάτος διαστήματος πρόβλεψης συγκριτικά με τον FD001.
+
+Οι διαφορές μεταξύ CV, calibration και test ερμηνεύονται
+λαμβάνοντας υπόψη τις διαφορετικές διαδικασίες δειγματοληψίας
+και τα διαφορετικά μεγέθη των evaluation samples.
+
+Τα συνολικά NASA scores δεν είναι άμεσα συγκρίσιμα,
+καθώς εξαρτώνται και από τον αριθμό των προβλέψεων.
+
+**Σημείο στον κώδικα:** Τμήμα 13.6.
+
+---
+
+## 34. Συνολική Κατάσταση της Revision 10
+
+Ολοκληρώθηκαν:
+
+- Η δημοσίευση του προκαθορισμένου test protocol.
+- Η επαλήθευση των 23 αρχικών frozen artifacts.
+- Η μοναδική επίσημη αξιολόγηση του FD004.
+- Η ανάλυση conformal coverage και escalation.
+- Η ξεχωριστή αξιολόγηση των 11 σύντομων ιστορικών.
+- Τα 2.000 engine-level bootstrap repetitions.
+- Η συγκριτική αξιολόγηση FD001 και FD004.
+- Η εξαγωγή έξι επιστημονικών διαγραμμάτων σε PNG, PDF και SVG.
+- Η επαλήθευση των 38 εξαγόμενων αρχείων με SHA-256 hashes.
+
+**Αρχεία τεκμηρίωσης:**
+
+- `test_protocol.json`
+- `Agent_1_C-MAPSS_FD004.ipynb`
+- `cmapss_results_fd004/official_test/`
+
+**Σημεία στον κώδικα:** Τμήματα 13.7–13.8.
+
+Δεν πραγματοποιήθηκε επανεκπαίδευση, recalibration,
+threshold optimization ή τροποποίηση των frozen artifacts.
+
+Η επίσημη αξιολόγηση του Agent 1 έχει ολοκληρωθεί
+και στα δύο datasets, FD001 και FD004.
+
+# End of Revision 10
