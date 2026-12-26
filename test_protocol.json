@@ -1,0 +1,106 @@
+{
+  "revision": 10,
+  "dataset": "NASA C-MAPSS FD004",
+  "purpose": "Final official test evaluation",
+  "protocol_status": "Pre-specified before official test access",
+  "supervisor_approval": "Revision 10",
+  "frozen_artifacts": {
+    "revision": 8,
+    "directory": "cmapss_results_fd004/fd004_frozen_draft",
+    "manifest_sha256": "dfda2c621eff2e52bbce43d1a4e6b7abd8ca9ce55b29e59d903eee40c1d1586e",
+    "required_verified_files": 23,
+    "use_replay_artifacts": false,
+    "selected_model": "LSTM / tuned 2"
+  },
+  "evaluation_policy": {
+    "expected_engines": 248,
+    "endpoints_per_engine": 1,
+    "endpoint": "Last observed cycle",
+    "rul_cap": 125,
+    "window_size": 30,
+    "short_history_padding": "first_row_left",
+    "expected_short_engines": 11,
+    "excluded_engines": 0,
+    "preprocessing": "Frozen model-specific normalizers and feature sets"
+  },
+  "uncertainty": {
+    "alpha": 0.10,
+    "nominal_coverage": 0.90,
+    "qhat": 2.446385048171081,
+    "sigma": "Frozen smooth difficulty plus five-fold model disagreement",
+    "disagreement_ddof": 1,
+    "interval_clipping": [0, 125]
+  },
+  "escalation": {
+    "critical_engine": "Actual_RUL < 50",
+    "warning_rule": "Lower_RUL <= 50",
+    "uncertainty_rule": "Model_Disagreement > 8.908167857534693",
+    "combined_rule": "Warning OR high uncertainty",
+    "report": [
+      "Critical engines",
+      "Escalated engines",
+      "Missed critical engines",
+      "False alarms",
+      "Escalation rate",
+      "Precision",
+      "Recall",
+      "Reasons per engine"
+    ]
+  },
+  "regression_metrics": [
+    "RMSE",
+    "MAE",
+    "R2",
+    "NASA_Score"
+  ],
+  "target_policy": "Evaluate predictions against RUL capped at 125 cycles",
+  "nasa_score": "Sum of expm1(-error/13) for negative errors and expm1(error/10) otherwise, where error = prediction - actual",
+  "interval_metrics": ["PICP", "MPIW"],
+  "rul_bands": {
+    "edges": [0, 25, 50, 75, 100, 126],
+    "definition": "Left-inclusive, right-exclusive bands of actual capped RUL"
+  },
+  "bootstrap": {
+    "repetitions": 2000,
+    "confidence_level": 0.95,
+    "method": "Engine-level percentile bootstrap with replacement",
+    "sample_size": 248,
+    "random_seed": 42,
+    "metrics": ["RMSE", "MAE", "R2", "NASA_Score", "PICP", "MPIW"]
+  },
+  "short_history_analysis": {
+    "criterion": "Observed cycles < 30",
+    "report_separately": true,
+    "metrics": ["RMSE", "MAE", "R2", "NASA_Score", "PICP", "MPIW"],
+    "include_escalation_analysis": true
+  },
+  "comparison": {
+    "datasets": ["FD001", "FD004"],
+    "stages": ["Cross-validation", "Calibration", "Official test"],
+    "use_existing_approved_fd001_results": true,
+    "report_evaluation_sample_sizes": true
+  },
+  "execution_order": [
+    "Commit this protocol to GitHub before accessing official test data",
+    "Verify the original Revision 8 frozen artifact manifest and all 23 hashes",
+    "Load frozen models, preprocessing and uncertainty parameters",
+    "Load the official FD004 test histories once",
+    "Generate one prediction and uncertainty interval per engine",
+    "Generate escalation decisions using frozen rules",
+    "Load official RUL labels and calculate evaluation metrics",
+    "Calculate coverage by RUL band",
+    "Perform engine-level bootstrap",
+    "Evaluate the short-history subgroup",
+    "Prepare CV-calibration-test and FD001-FD004 comparisons",
+    "Export results and document findings"
+  ],
+  "restrictions": {
+    "official_test_evaluations": 1,
+    "retraining": false,
+    "recalibration": false,
+    "hyperparameter_tuning": false,
+    "threshold_optimization": false,
+    "frozen_artifact_modification": false,
+    "cost_based_optimization": false
+  }
+}
