@@ -59,8 +59,9 @@ Each observation includes:
 The experimental framework currently includes two subsets:
 
 - **FD001:** Completed development, calibration and official test evaluation.
-- **FD004:** Completed development, nested cross-validation and conformal calibration. Official test evaluation remains pending supervisor approval.
-
+- **FD004:** Completed development, nested cross-validation,
+  conformal calibration and official test evaluation
+  (Revision 10).
 Both implementations use shared methodological functions through `cmapss_common.py`, while maintaining independently trained models and dataset-specific preprocessing.
 
 FD002 and FD003 are reserved for future experimental extensions.
@@ -226,9 +227,13 @@ before official test evaluation.
 
 ## 4. Implementation Workflow
 
-The following table summarizes the methodological workflow
-of Agent 1 and maps each implementation stage to the
-corresponding part of the final v3 notebook.
+Agent 1 is implemented through two dataset-specific notebooks
+that follow a common methodological framework and share
+utility functions through `cmapss_common.py`.
+
+### 4.1 FD001 Notebook Structure
+
+Notebook: `Agent_1_C-MAPSS.ipynb`
 
 | Notebook Section | Methodological Description |
 |---|---|
@@ -237,7 +242,7 @@ corresponding part of the final v3 notebook.
 | Part 2 | Engine-level splitting and development pool construction. |
 | Part 3 | Capped RUL target construction and exploratory data analysis. |
 | Part 4 | Feature selection, preprocessing and sliding-window generation. |
-| Part 5 | Machine Learning cross-validation. |
+| Part 5 | Machine Learning baseline models and cross-validation. |
 | Part 6 | Deep Learning cross-validation across multiple random seeds. |
 | Part 7 | Hyperparameter optimization. |
 | Part 8 | Final model selection, refitting, fold models and RUL cap ablation. |
@@ -251,6 +256,36 @@ corresponding part of the final v3 notebook.
 | Part 16 | Scientific limitations and methodological assumptions. |
 | Part 17 | Final standalone deployment package verification. |
 | Part 18 | Shared code integration and frozen calibration parity verification (Revision 8 / F7). |
+
+### 4.2 FD004 Notebook Structure
+
+Notebook: `Agent_1_C-MAPSS_FD004.ipynb`
+
+| Notebook Section | Methodological Description |
+|---|---|
+| Part 0 | Global configuration, reproducibility and shared utilities. |
+| Part 1 | Dataset loading and integrity validation. |
+| Part 2 | Engine-level development/calibration splitting and grouped CV folds. |
+| Part 3 | Capped RUL target construction and development-only exploratory data analysis. |
+| Part 4 | Operating-regime normalization, nonlinear feature selection, short-history padding and nested preprocessing selection. |
+| Part 5 | Machine Learning baseline model configuration and regression metrics. |
+| Part 6 | Deep Learning model architectures and training configuration. |
+| Part 7 | Hyperparameter optimization, grouped cross-validation, checkpointing and model comparison. |
+| Part 8 | Final model selection, refitting, fold models and artifact verification. |
+| Part 9 | Normalized conformal prediction, uncertainty estimation and calibration diagnostics. |
+| Part 10 | Shared Agent 1 escalation logic and output contract. |
+| Part 11 | Development-only artifact freezing and review deliverables. |
+| Part 12 | Scientific limitations and supervisor approval gate. |
+| Part 13 | Approved official FD004 test evaluation, bootstrap confidence intervals, FD001–FD004 comparison, scientific figures and final results export (Revision 10). |
+
+Both notebooks preserve the same Agent 1 responsibilities
+while accounting for dataset-specific operating conditions
+and preprocessing requirements.
+
+The official test evaluations have been completed for both
+datasets. The FD004 evaluation was performed using the
+original frozen Revision 8 artifacts following supervisor
+approval, without retraining or post-test optimization.
 
 ---
 
@@ -426,6 +461,28 @@ or official test outcomes.
 
 Cost-sensitive maintenance decisions remain the
 responsibility of Agent 3.
+
+### 6.4 FD004 Uncertainty and Escalation Configuration
+
+The FD004 implementation follows the same normalized
+split conformal methodology as FD001, using dataset-specific
+frozen parameters.
+
+| Parameter | FD004 |
+|---|---:|
+| Calibration engines | 50 |
+| Nominal coverage | 90% |
+| Conformal quantile (qhat) | 2.446385 |
+| Warning horizon | 50 cycles |
+| Model disagreement threshold | 8.908168 cycles |
+| Fold-model disagreement SD | Sample SD (ddof=1) |
+
+An engine is escalated when its lower conformal bound is
+at most 50 cycles or its model disagreement exceeds the
+frozen threshold.
+
+No thresholds or conformal parameters were modified
+following official test evaluation.
 
 ---
 ## 7. Experimental Results
@@ -618,7 +675,88 @@ Detailed results and visualizations are available in
 
 The findings remain subject to supervisor review.
 
-**Official FD004 test evaluation: pending supervisor approval.**
+The Revision 9 findings were approved by the supervisor
+before the official FD004 test evaluation in Revision 10.
+
+### 7.10 FD004 Official Test Performance (Revision 10)
+
+The evaluation protocol was pre-registered in
+`test_protocol.json` before official test access.
+
+The original Revision 8 frozen artifacts were verified
+and used for the single official test evaluation.
+
+| Metric | Result |
+|---|---:|
+| Selected Model | LSTM / tuned 2 |
+| Evaluated Engines | 248 |
+| Excluded Engines | 0 |
+| RMSE | 15.2210 |
+| MAE | 10.9547 |
+| R² | 0.8746 |
+| NASA Score | 1322.6684 |
+| PICP | 95.16% |
+| MPIW | 54.4983 cycles |
+| Critical Engines | 79 |
+| Escalated Engines | 132 |
+| Missed Critical Engines | 0 |
+| False Alarms | 53 |
+| Escalation Rate | 53.23% |
+
+#### Statistical Evaluation
+
+| Metric | 95% Bootstrap Confidence Interval |
+|---|---:|
+| RMSE | 13.4241–16.9108 |
+| MAE | 9.6154–12.2238 |
+| R² | 0.8362–0.9071 |
+| NASA Score | 870.6487–1858.9728 |
+| PICP | 92.34%–97.58% |
+| MPIW | 50.8491–58.0863 |
+
+Confidence intervals are estimated using 2,000 engine-level
+bootstrap repetitions with seed 42.
+
+All 11 engines with histories shorter than 30 cycles
+were included through first-row left padding.
+
+The combined escalation rule detected all 79 critical
+engines in the evaluated test sample.
+
+The high-uncertainty rule added two false alarms relative
+to the warning-only rule, without detecting additional
+critical engines.
+
+No model or threshold modifications were performed
+after official test access.
+
+### 7.11 FD001 vs FD004 Comparative Evaluation
+
+| Metric | FD001 | FD004 |
+|---|---:|---:|
+| Selected Model | XGBoost / tuned 4 | LSTM / tuned 2 |
+| CV RMSE | 15.77 ± 1.72 | 13.76 ± 0.78 |
+| Calibration RMSE | 14.7033 | 21.7479 |
+| Calibration PICP | 95% | 92% |
+| Calibration MPIW | 40.5178 | 54.1834 |
+| Official Test Engines | 100 | 248 |
+| Official Test RMSE | 13.0484 | 15.2210 |
+| Official Test MAE | 9.5950 | 10.9547 |
+| Official Test R² | 0.8940 | 0.8746 |
+| Official Test PICP | 96% | 95.16% |
+| Official Test MPIW | 43.1448 | 54.4983 |
+| Critical Engines | 30 | 79 |
+| Missed Critical Engines | 0 | 0 |
+| Escalation Rate | 49% | 53.23% |
+
+Both implementations achieve empirical marginal coverage
+above the nominal 90% target in their respective test samples.
+
+The comparison uses previously approved FD001 results
+and the single official FD004 evaluation of Revision 10.
+
+The full CV, calibration and test comparison is available in
+`cmapss_results_fd004/official_test/fd001_fd004_comparison.csv`.
 ---
 
 ## 8. Exported Packages & Artifacts
@@ -719,26 +857,23 @@ CV standard deviations follow the sample SD convention (`ddof=1`).
 
 Supporting documentation for the R8.3 reporting correction is available in `cv_sd_standardization/`.
 
-### 8.3 FD004 Development Results
+### 8.3 FD004 Scientific Results
 
 **Directory:** `cmapss_results_fd004/`
 
-The FD004 results package contains the development-only
-experimental outputs and frozen model artifacts.
+The folder contains the development, calibration,
+original frozen artifacts and official test results.
 
 | Component | Description |
 |---|---|
-| `CV_results/` | Nested preprocessing, model selection, calibration and verification results. |
-| `fd004_frozen_draft/` | Final LSTM model, five fold-models, preprocessing parameters, conformal configuration and integrity hashes. |
-| `figures/` | Scientific visualizations in PDF, SVG and PNG formats. |
-| `README.md` | Folder documentation and evaluation status. |
+| `CV_results/` | Nested preprocessing, model selection and conformal calibration. |
+| `fd004_frozen_draft/` | Original Revision 8 frozen LSTM models and associated configuration. |
+| `figures/` | Development and calibration visualizations. |
+| `official_test/` | Revision 10 official test evaluation and comparative results. |
+| `README.md` | Folder documentation. |
 
-The common methodological functions are available in
-`cmapss_common.py` at repository level.
-
-FD001 calibration parity verification confirms that the
-shared-code integration preserves the approved calibration
-results without retraining.
+The original frozen artifacts were preserved unchanged
+throughout Revision 10.
 
 ### 8.4 FD004 Reproducibility Verification (Revision 9)
 
@@ -776,9 +911,27 @@ Supporting documentation:
 
 The approved FD001 implementation remains unchanged.
 
-The FD004 artifacts are frozen for supervisor review.
-Official test evaluation and standalone FD004 deployment
-remain pending.
+The original Revision 8 frozen artifacts were retained
+and subsequently used for the official test evaluation
+of Revision 10.
+
+Standalone FD004 deployment remains future work.
+### 8.5 FD004 Official Test Artifacts (Revision 10)
+
+**Directory:** `cmapss_results_fd004/official_test/`
+
+The exported results include:
+
+- Pre-registered evaluation protocol and integrity records.
+- Engine-level predictions and escalation decisions.
+- Regression and conformal uncertainty metrics.
+- Coverage analysis by RUL band.
+- Short-history evaluation.
+- Bootstrap confidence intervals.
+- FD001–FD004 comparative evaluation.
+- Six scientific figures in PNG, PDF and SVG formats.
+
+All 38 exported files were verified using SHA-256 hashes.
 ---
 
 ## 9. Repository Structure & Usage
@@ -792,6 +945,7 @@ Agent_1_C-MAPSS/
 |-- cmapss_common.py
 |-- README.md
 |-- RESPONSE_TO_PROFESSOR.md
+|-- test_protocol.json
 |
 |-- Data/
 |   |-- Data_001/
@@ -860,6 +1014,18 @@ Agent_1_C-MAPSS/
 |   |-- r93_comparison.json
 |   |-- r93_notebook_execution_check.json
 |
+|-- cmapss_results_fd004/
+|   |-- CV_results/
+|   |-- fd004_frozen_draft/
+|   |-- figures/
+|   |-- official_test/
+|   |   |-- figures/
+|   |   |-- README.md
+|   |   |-- test_metrics.csv
+|   |   |-- fd001_fd004_comparison.csv
+|   |   |-- integrity_hashes.json
+|   |   |-- ...
+|   |-- README.md
 |-- agent3_draft/
 ```
 
@@ -868,11 +1034,11 @@ Agent_1_C-MAPSS/
 | Component | Description |
 |---|---|
 | `Agent_1_C-MAPSS.ipynb` | FD001 development, calibration and official test evaluation. |
-| `Agent_1_C-MAPSS_FD004.ipynb` | FD004 development, nested cross-validation and calibration. |
+| `Agent_1_C-MAPSS_FD004.ipynb` | FD004 development, nested cross-validation, calibration and official test evaluation. |
 | `cmapss_common.py` | Shared methodological functions for both notebooks. |
 | `Data/` | NASA C-MAPSS datasets. |
 | `cmapss_results_v3/` | FD001 experimental results and frozen artifacts. |
-| `cmapss_results_fd004/` | FD004 development results and original frozen artifacts. |
+| `cmapss_results_fd004/` | FD004 experimental results, original frozen artifacts and final official test results. |
 | `agent1_cmapss_package_v3/` | Portable FD001 deployment package, artifact version v3.1. |
 | `python_compatibility_tests/` | Python compatibility and regression test logs. |
 | `cv_sd_standardization/` | R8.3 reporting correction and verification. |
@@ -880,6 +1046,7 @@ Agent_1_C-MAPSS/
 | `r9_3_reproducibility/` | FD004 notebook execution and artifact reproducibility verification. |
 | `agent3_draft/` | Research draft for future cost-based maintenance decisions. |
 | `RESPONSE_TO_PROFESSOR.md` | Methodological revisions and verification results. |
+| `test_protocol.json` | Pre-registered FD004 official test evaluation protocol. |
 
 
 ### 9.2 Notebook Execution
@@ -889,22 +1056,29 @@ Both notebooks use Google Colab and the shared
 
 **FD001:**
 
-- Open `Agent_1_C-MAPSS.ipynb`.
-- Upload `train_FD001.txt`, `test_FD001.txt`, `RUL_FD001.txt`
-  and `cmapss_common.py` to the Colab working directory.
-- Execute the notebook sequentially in a separate workspace
-  when full experimental reproduction is required.
-
-The approved FD001 frozen artifacts must be preserved.
+- `Agent_1_C-MAPSS.ipynb`
+- `train_FD001.txt`
+- `test_FD001.txt`
+- `RUL_FD001.txt`
+- `cmapss_common.py`
 
 **FD004:**
 
-- Open `Agent_1_C-MAPSS_FD004.ipynb`.
-- Upload `train_FD004.txt` and `cmapss_common.py`.
-- Execute the development-only workflow.
+- `Agent_1_C-MAPSS_FD004.ipynb`
+- `train_FD004.txt`
+- `test_FD004.txt`
+- `RUL_FD004.txt`
+- `cmapss_common.py`
+- `test_protocol.json`
+- Original Revision 8 frozen artifact archive.
 
-The official FD004 test data must not be loaded
-before supervisor approval.
+Official test evaluation has already been completed
+for both datasets.
+
+The notebooks document the completed experimental workflows.
+The approved frozen artifacts must remain unchanged.
+
+The official FD004 test evaluation must not be repeated.
 
 ### 9.3 Standalone Execution (FD001)
 
@@ -946,29 +1120,27 @@ and Python 3.12 environments.
 
 ### 10.1 Scientific Limitations
 
-- Official test evaluation has been completed only for FD001.
-- FD004 calibration results are descriptive and do not represent independent test performance.
+- Official test evaluation has been completed for FD001 and FD004.
 - The RUL cap of 125 cycles defines a modified prediction objective.
 - The calibration sets contain 20 engines for FD001 and 50 engines for FD004.
-- Overlapping windows introduce statistical dependence between observations from the same engine.
-- Feature selection was performed before cross-validation in FD001, whereas FD004 uses nested feature selection.
-- FD004 preprocessing selection uses an XGBoost proxy rather than the final LSTM architecture.
-- Fold-model disagreement provides an uncertainty proxy rather than a complete measure of epistemic uncertainty.
+- Overlapping windows introduce statistical dependence.
+- FD004 uses nested preprocessing selection with an XGBoost proxy rather than the final LSTM architecture.
+- Fold-model disagreement is an uncertainty proxy, not a complete measure of epistemic uncertainty.
 - Conformal prediction provides marginal coverage under exchangeability assumptions, not conditional coverage guarantees.
 - Cross-validation variability includes dependent fold and seed runs.
 - The official FD001 test set was previously examined during earlier revisions.
-- FD004 engine 185 demonstrates that atypical sensor trajectories may lead to substantial RUL overestimation without triggering escalation.
-- The dataset does not provide per-engine fault-mode labels for causal interpretation of the calibration cases.
-- Revision 9 reproducibility verification reused signature-matched CV checkpoints rather than repeating the entire CV training process.
+- FD004 calibration engine 185 illustrates the risk of confident overestimation under atypical sensor trajectories.
+- FD004 test coverage in the 75–100 RUL band is below the nominal 90% target.
+- The short-history subgroup contains only 11 engines and has limited actual capped RUL variability.
+- Zero missed critical engines in the evaluated test samples does not guarantee zero missed critical engines in future applications.
 - Escalation thresholds have not been optimized using maintenance costs.
-- The portable FD001 package has been verified in Python 3.11 and Python 3.12.
+- Revision 9 reproducibility verification reused verified CV checkpoints.
 - Real-world industrial deployment has not been validated.
 
 ### 10.2 Future Work
 
-- Supervisor review of the FD004 calibration diagnostic findings.
-- Official FD004 test evaluation following supervisor approval.
 - Standalone FD004 deployment and unified prediction interface.
+- Investigation of out-of-distribution sensor trajectories.
 - Experimental extensions to FD002 and FD003.
 - Development of Agent 2 for fault diagnosis.
 - Development of Agent 3 for cost-sensitive maintenance decisions.
