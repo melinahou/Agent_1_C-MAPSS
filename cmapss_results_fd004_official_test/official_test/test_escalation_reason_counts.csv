@@ -1,0 +1,5 @@
+Trigger,Engines,Critical_Engines
+Warning only,100,77
+High uncertainty only,2,0
+Both rules,30,2
+No escalation,116,0

@@ -1,0 +1,1 @@
+Unit,End_Cycle,Predicted_RUL,Model_Disagreement,Smooth_Sigma,Sigma,Lower_RUL,Upper_RUL,Interval_Width,Escalate,Reason,History_Length,Short_History,Warning_Rule,High_Uncertainty_Rule,RUL_true,Actual_RUL,Covered,Critical,Missed_Critical,False_Alarm

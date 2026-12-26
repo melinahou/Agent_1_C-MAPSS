@@ -1,0 +1,32 @@
+{
+  "reference_commit": "bbdc58b0d3746357617030be948d0c03fc7c0a77",
+  "reference_sources": {
+    "fd001_cv": [
+      "cmapss_results_v3/cross_validation/hyperparameter_search/final_selection_table.csv",
+      "db0abd3b811afd343a1255c0c7ad5cd8bda93945"
+    ],
+    "fd001_cal": [
+      "cmapss_results_v3/frozen_artifacts/calibration_intervals_v3.csv",
+      "1667356e386996d059084841eee6a749b7a141a8"
+    ],
+    "fd001_test": [
+      "cmapss_results_v3/official_test/test_metrics.csv",
+      "85ad90630538846810a3b3b26e9a27254d6b5c40"
+    ],
+    "fd004_cv": [
+      "cmapss_results_fd004/CV_results/final_selection_table.csv",
+      "91da10e53db1b8beceda99ad08ead7009c7d6504"
+    ],
+    "fd004_cal": [
+      "cmapss_results_fd004/CV_results/calibration_endpoints.csv",
+      "488c4e9042cbacc5790c91d2b28fe8d272b96f79"
+    ]
+  },
+  "cv_aggregation": "Mean across five FD001 folds and 15 FD004 fold-seed runs.",
+  "cv_rmse_sd": "Sample standard deviation, ddof=1.",
+  "calibration_and_test": "One endpoint per engine.",
+  "missing_values": "CV conformal metrics and non-CV RMSE SD are not applicable.",
+  "nasa_score": "CV reports mean per-run summed NASA score. Calibration and test report summed NASA score. Raw NASA scores depend on evaluation sample size.",
+  "fd001_retraining": false,
+  "new_official_test_inference": false
+}

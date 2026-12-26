@@ -1,0 +1,18 @@
+{
+  "dataset": "FD004",
+  "official_test_access_started_utc": "2026-12-26T19:50:49.769832+00:00",
+  "protocol_commit": "bbdc58b0d3746357617030be948d0c03fc7c0a77",
+  "frozen_revision": 8,
+  "verified_artifacts": 23,
+  "predictions_saved_before_label_access_utc": "2026-12-26T19:50:53.604258+00:00",
+  "completed_at_utc": "2026-12-26T19:50:53.627347+00:00",
+  "test_file_sha256": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5",
+  "label_file_sha256": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1",
+  "Evaluated_Engines": 248,
+  "Excluded_Engines": 0,
+  "Short_History_Engines": 11,
+  "official_test_evaluations": 1,
+  "retraining_performed": false,
+  "recalibration_performed": false,
+  "threshold_optimization_performed": false
+}

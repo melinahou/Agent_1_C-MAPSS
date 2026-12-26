@@ -1,0 +1,7 @@
+{
+  "dataset": "FD004",
+  "official_test_access_started_utc": "2026-12-26T19:50:49.769832+00:00",
+  "protocol_commit": "bbdc58b0d3746357617030be948d0c03fc7c0a77",
+  "frozen_revision": 8,
+  "verified_artifacts": 23
+}

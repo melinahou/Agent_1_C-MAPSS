@@ -1,0 +1,4 @@
+Rule,Critical_Engines,Escalated_Engines,Missed_Critical,False_Alarms,Precision,Recall,Escalation_Rate
+Warning only,79,130,0,51,0.6076923076923076,1.0,0.5241935483870968
+High uncertainty only,79,32,77,30,0.0625,0.02531645569620253,0.12903225806451613
+Combined escalation,79,132,0,53,0.5984848484848485,1.0,0.532258064516129
